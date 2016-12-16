@@ -42,6 +42,10 @@ Dat sites register their interest in an app-name by including an `app` entry in 
 
 Currently the only value in the `app` object is the `name`.
 
+### Registration API
+
+**TODO** It will be necessary for applications (especially app://find) to read and write the local registry.
+
 ## Application Specs
 
 ### `app://find`
