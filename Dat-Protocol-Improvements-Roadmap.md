@@ -1,0 +1,9 @@
+This doc includes a few items that we can't hit yet, but shouldn't let out of site.
+
+### Discovery-swarm port usage
+
+Currently, each dat takes up one port to listen for discovery. It would probably be possible to bring that down to one port, without too much trouble, by updating the discovery-swarm module to track peersSeen for each discovery key.
+
+### Better DHT
+
+The Mainline DHT has a 5 minute refresh rate and isnt able to do hole-punch signaling, which pushes us to use a semi-centralized alternative. A new DHT would solve that.
