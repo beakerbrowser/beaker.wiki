@@ -2,10 +2,10 @@ Beaker needs a mechanism by which users can securely deploy a site at a domain, 
 
 ## Requirements
 
-1. MUST provide a single canonical Dat URL for the domain. It should not be possible for multiple Dats to be specified within a domain. This means the Dat must be specified by a single fixed file, or by DNS.
-2. MUST not be controllable by non-owners of the domain. It should not be possible for user-input or injections to set the Dat URL.
-3. MUST cryptographically authenticate the validity of the entry.
-4. SHOULD be accessible to as many users as possible (eg response headers are frequently unsettable).
+1. **MUST** provide a single canonical Dat URL for the domain. It should not be possible for multiple Dats to be specified within a domain. This means the Dat must be specified by a single fixed file, or by DNS.
+2. **MUST** not be controllable by non-owners of the domain. It should not be possible for user-input or injections to set the Dat URL.
+3. **MUST** cryptographically authenticate the validity of the entry.
+4. **SHOULD** be accessible to as many users as possible (eg response headers are frequently unsettable).
 
 ## Options
 
