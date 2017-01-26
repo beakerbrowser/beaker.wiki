@@ -55,6 +55,6 @@ Resolution of a site at `dat://hostname` will occur with the following process:
 
 Visits to sites served over HTTPS should trigger Dat-name Resolution. If an entry is found, the browser UI will present the user with an option to redirect to the Dat site. Discovery traffic will be throttled by the Dat-name caching.
 
-### Possible variations
+## Possible variations
 
 Dat sites use the `dat.json` file to confer metadata. See https://beakerbrowser.com/docs/apis/manifest.html. The schema includes a standard `url` field. This could be used as an alternative to `/.well-known/dat`, though it would probably lack the TTL (unless we choose to add it).
