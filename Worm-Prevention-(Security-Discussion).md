@@ -18,7 +18,7 @@ To manage trust, we need a mature network of identities, reputations, and softwa
 
 To reduce capabilities, we use sandboxing and permission rules to make worms more difficult to author. The question is, can we avoid making valid software hard to author as well?
 
-Capability-reduction is available now and will be the topic of this gist.
+Capability-reduction is available now and will be the topic of this wiki.
 
 ## Options
 
