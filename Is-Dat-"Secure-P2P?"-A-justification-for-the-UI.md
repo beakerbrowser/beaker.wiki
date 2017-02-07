@@ -26,10 +26,10 @@ Beaker applies CSP to dat:// sites which disables HTTP/S network traffic from si
 
 Our goal is with this policy is to make data-exfiltration impossible, while still enabling sites to freely embed/import content from other Dats. *This goal may prove impossible.* Here is the current reasoning:
 
-Beaker does not allow sites to send arbitrary payloads to peers when downloading Dat content. Instead, the metadata feed of a Dat is downloaded in its entirety, and then a GET request is matched locally against that feed. If an entry matches the path in the GET request, then the content is fetched, and cached. Therefore it's reasoned that a, unlike with HTTPS, a site cannot send arbitrary payloads to the remote peer via the request headers (path, query params, headers, etc).
+**Claim:** Beaker does not allow sites to send arbitrary payloads to peers when downloading Dat content.
 
-However, this reasoning may not hold unless the content feed is downloaded on-demand. In theory, an attacker could construct a Dat with a metadata feed that contains N files. By selecting specific files to download, the attacker could exfiltrate N bits of data. Therefore, it may be necessary to download the content-feed optimistically (in its entirety) to provide the security assumed by this policy.
+**Reasoning**: When a request for a Dat asset is made, the metadata feed of the Dat is downloaded in its entirety, and then a GET request is matched locally against that feed. If an entry matches the path in the GET request, then the content is fetched, and cached. Therefore it's reasoned that a requesting page cannot send arbitrary payloads to the remote peer via the request headers (path, query params, headers, etc).
+
+**Caveat**: The claim *may* not hold unless the content feed is downloaded on-demand. In theory, an attacker could construct a Dat with a metadata feed that contains N files. By selecting specific files to download, the attacker could exfiltrate N bits of data. Therefore, it may be necessary to download the content-feed optimistically (in its entirety) to provide the security assumed by this policy.
 
 We'll continue to evaluate this policy as Beaker develops.
-
-Because the Dat protocol does not let sites specify a remote host, or send arbitrary da
