@@ -24,7 +24,7 @@ There's a valuable dissection of the state of passive monitoring in Dat written 
 
 Beaker applies CSP to dat:// sites which disables HTTP/S network traffic from sites, but freely enables Dat:// traffic. (Script and style policies are still being evaluated.)
 
-Our goal is with this policy is to make data-exfiltration impossible, while still enabling sites to freely embed/import content from other Dats. *This goal may prove impossible.* Here is the current reasoning:
+Our goal is with this policy is to make data-exfiltration impossible, while still enabling sites to freely embed/import content from other Dats. Here is the current reasoning:
 
 **Claim:** Beaker does not allow sites to send arbitrary payloads to peers when downloading Dat content.
 
