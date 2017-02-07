@@ -2,9 +2,9 @@ Related: https://github.com/beakerbrowser/beaker/issues/279. In this Wiki, I'm g
 
 Our goal is to provide 
 
-  1. strong protection against sensitive data exfiltration
-  2. strong protection against malware delivery
-  3. acceptable protection against passive monitoring
+  1. Strong protection against sensitive data exfiltration
+  2. Strong protection against malware delivery
+  3. Acceptable protection against passive monitoring
 
 If we can fulfill these 3 goals, we will consider Dat a "Secure P2P" protocol, as Beaker asserts.
 
