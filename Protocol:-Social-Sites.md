@@ -5,8 +5,9 @@ Conformance allows social-media applications to consume the target site and rend
 #### Notes
 
  - All linked assets (images, videos, etc) must be hosted on the site. Cross-origin embedding is not allowed.
+ - Linked assets should only use absolute paths or absolute urls. Relative paths such as `./image.png` are not supported.
 
-## Profile Data
+## Profile Data (Required)
 
 The profile data of the site provides a name, short biography, and image.
 
@@ -46,7 +47,7 @@ person|https://schema.org/Person |name, image, description, follows
 }
 ```
 
-## Broadcasts
+## Broadcasts (Optional)
 
 "Broadcasts" are content which should be visible to all audiences, and requires no context to be displayed. Broadcasts are conceptually similar to tweets.
 
@@ -97,6 +98,6 @@ comment|https://schema.org/Comment |text, image, video, audio
   "@context": "http://schema.org",
   "@type": "Comment",
   "text": "Check out my awesome cat!",
-  "image": "./cat.jpeg"
+  "image": "/pics/cat.jpeg"
 }
 ```
