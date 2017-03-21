@@ -2,9 +2,9 @@
 
 ## Broadcasts
 
-Content which should be visible to all audiences, and requires no context to be displayed. Similar to Tweets.
+Content which should be visible to all audiences, and requires no context to be displayed. Broadcasts are conceptually similar to tweets.
 
-### Path structure
+#### Path structure
 
 Files that match this pattern will be placed in the broadcast feed. Any other files will be ignored; related files (such as images or videos) can be placed in the broadcasts folder.
 
@@ -18,7 +18,7 @@ Example path for "A comment posted at 4:30pm on March 3, 2017."
 /broadcasts/2017/03/21/comment-163000.json
 ```
 
-### Formats and schemas
+#### Formats and schemas
 
 Format|Spec
 ------|----
@@ -28,7 +28,7 @@ Type|Spec|Implemented Attributes
 ----|----|----------------------
 comment|https://schema.org/Comment |text, image, video, audio
 
-### Example: Simple comment
+#### Example: Simple comment
 
 ```js
 // /broadcasts/2017/03/21/comment-163000.json
@@ -39,7 +39,7 @@ comment|https://schema.org/Comment |text, image, video, audio
 }
 ```
 
-### Example: Share image
+#### Example: Share image
 
 ```js
 // /broadcasts/2017/03/21/comment-163001.json
