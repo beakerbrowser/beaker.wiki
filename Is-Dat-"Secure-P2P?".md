@@ -22,7 +22,11 @@ Beaker applies CSP to dat:// sites which disables HTTP/S network traffic from si
 
 **Reasoning**: When a request for a Dat asset is made, the metadata feed of the Dat is downloaded in its entirety, and then a GET request is matched locally against that feed. If an entry matches the path in the GET request, then the content is fetched, and cached. Therefore it's reasoned that a requesting page cannot send arbitrary payloads to the remote peer via the request headers (path, query params, headers, etc).
 
-**Caveat**: The claim *may* not hold unless the content feed is downloaded on-demand. In theory, an attacker could construct a Dat with a metadata feed that contains N files. By selecting specific files to download, the attacker could exfiltrate N bits of data. Therefore, it may be necessary to download the content-feed optimistically (in its entirety) to provide the security assumed by this policy. We'll continue to evaluate this policy as Beaker develops.
+**Caveat**: The claim *may* not hold if dat content is downloaded on-demand. In theory, an attacker could construct a Dat with a metadata feed that contains N files. By selecting specific files to download, the attacker could exfiltrate N bits of data. Therefore, it may be necessary to download the content-feed optimistically (in its entirety) to provide the security assumed by this policy.
+
+**Caveat 2**: By adding new content to a dat which is requested -- for instance, by overwriting a file -- a site could cause target sites to trigger network requests. If the writes are made regularly (eg once an hour) an attacker could create the equivalent of pixel-tracking.
+
+We'll continue to evaluate this policy as Beaker develops.
 
 ## Further reading
 
