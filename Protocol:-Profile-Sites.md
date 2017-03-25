@@ -1,6 +1,12 @@
-"Social Sites" are dat-sites which broadcast content and follow other sites. This page specifies the required file paths, formats, and schemas to conform to the Social Site Protocol.
+A "Profile Site" is a dat-site which
 
-Conformance allows social-media applications to consume the target site and render their content correctly.
+ 1. represents a user (identity),
+ 2. broadcasts information (media feed), and
+ 3. and follows other profile sites (social relationships).
+
+Profile Sites are used to identify users and create social feeds.
+
+This page specifies the required file paths, formats, and schemas to conform to the Profile Site Protocol. Conformance allows feed applications to consume the target site and render their content correctly.
 
 #### Notes
 
@@ -38,7 +44,7 @@ person|https://schema.org/Person |name, image, description, follows
   "@type": "Person",
   "name": "Alice Roberts",
   "image": "/profile.jpg",
-  "description": "Finally trying out this 'social' thing!",
+  "description": "Finally trying out this 'Dat' thing!",
   "follows": [
     {"url": "dat://.../", name: "Bob"},
     {"url": "dat://.../", name: "Carla"},
