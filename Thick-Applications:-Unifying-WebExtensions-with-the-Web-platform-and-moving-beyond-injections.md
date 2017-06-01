@@ -13,7 +13,7 @@ To provide useful Thick Web applications which can integrate with the browsing e
 
 However, the page-injection model of WebExtensions is brittle and high-risk. 'brittle' because the injections operate on the DOM directly, rather than a public interface. 'high-risk' because the injections are given access to the memory-space of the application they're accessing.
 
-We believe that page-injection to modify behaviors is unnecessary [when it's possible to fork websites](https://beakerbrowser.com/docs/using-beaker/forking-sites.html). Therefore, we would remove those features.
+We believe that page-injection to modify behaviors is unnecessary [when it's possible to fork websites](https://beakerbrowser.com/docs/using-beaker/forking-sites.html). Therefore, we would remove [content scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts).
 
 We also believe that, [by hosting ThickApps over a content-addressed protocol](https://beakerbrowser.com/docs/tutorials/publish-software-securely.html), we make it possible for security-reviews to occur on the open Web, making the vendor store unnecessary.
 
