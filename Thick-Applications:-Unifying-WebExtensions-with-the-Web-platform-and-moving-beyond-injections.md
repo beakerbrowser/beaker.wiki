@@ -31,3 +31,11 @@ We also believe that, [by hosting ThickApps over a protocol that verifies conten
 - Thick Apps will add more APIs designed to access the local device's resources
 - Thick Apps will not support [content scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts)
 - Thick Apps do not require [Web-accessible resources](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/web_accessible_resources) due to the dat:// hosting
+
+## Can page-injection be replaced?
+
+> We believe that page-injection to modify behaviors is unnecessary [when it's possible to fork websites](https://beakerbrowser.com/docs/using-beaker/forking-sites.html).
+
+The theory here is, if you want to modify the application behavior, you can do so by either A) forking the site and making your own version, or B) providing an extension via a well-defined interface.
+
+However, there are two things that page-injection support obviously: multiple extensions at once (so long as nobody breaks anybody else) and extensions across multiple sites (adblockers, password managers). Our wager is that page-injection is not the long-term solution to a rich Web platform, and that these issues are more solvable without injections.
