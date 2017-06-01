@@ -3,20 +3,31 @@ The [WebExtensions API](https://developer.mozilla.org/en-US/Add-ons/WebExtension
  1. **WebExtensions are not browsable.** They must be installed manually or through vendor stores (ie addons.mozilla.org).
  2. **WebExtensions rely on page-injection.** Most extensions add behaviors to Websites by injecting 'content scripts' into pages.
 
-In Beaker, we want Web applications to work without remote hosts. We call this the ["Thick Web Applications"](https://beakerbrowser.com/docs/inside-beaker/thick-applications.html) model. This page will explore a proposal to use a subset of the [WebExtensions API](https://developer.mozilla.org/en-US/Add-ons/WebExtensions) in Beaker to accomplish this goal.
+In Beaker, we want Web applications to work without remote hosts. We call this the ["Thick Web Applications"](https://beakerbrowser.com/docs/inside-beaker/thick-applications.html) model.
+
+This page will explore a proposal to use a subset of the [WebExtensions API](https://developer.mozilla.org/en-US/Add-ons/WebExtensions) in Beaker as the basis of the Thick Web model.
+
+## Motivation
+
+To provide useful Thick Web applications which can integrate with the browsing experience, developers need contextual UIs ([#484](https://github.com/beakerbrowser/beaker/issues/484), [#485](https://github.com/beakerbrowser/beaker/issues/485)), intent-based action hooks, and advanced APIs (eg a TCP interface for an IRC client). Many of these behaviors are currently covered by the [WebExtensions API](https://developer.mozilla.org/en-US/Add-ons/WebExtensions), making it a good basis for these tasks.
+
+However, the page-injection model of WebExtensions is brittle and high-risk. 'brittle' because the injections operate on the DOM directly, rather than a public interface. 'high-risk' because the injections are given access to the memory-space of the application they're accessing.
+
+We believe that page-injection to modify behaviors is unnecessary [when it's possible to fork websites](https://beakerbrowser.com/docs/using-beaker/forking-sites.html). Therefore, we would remove those features.
+
+We also believe that, [by hosting ThickApps over a content-addressed protocol](https://beakerbrowser.com/docs/tutorials/publish-software-securely.html), we make it possible for security-reviews to occur on the open Web, making the vendor store unnecessary.
 
 ## Compared to WebExtensions
 
 **Similarities**
 
-- ThickApps will base its dat.json manifest format on the [WebExtension manifest](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json)
-- ThickApps will support [background scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/background)
-- ThickApps will support a subset of the [WebExtension APIs](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API)
+- Thick Apps will base its dat.json manifest format on the [WebExtension manifest](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json)
+- Thick Apps will support [background scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/background)
+- Thick Apps will support a subset of the [WebExtension APIs](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API)
 
 **Differences**
 
-- ThickApps are hosted over the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) (`dat://`)
-- ThickApps will not support [content scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts)
-- ThickApps do not require [Web-accessible resources](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/web_accessible_resources) due to the dat:// hosting
-- ThickApps will not be able to [intercept HTTP](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Intercept_HTTP_requests) or generally hook into browser behavior
-- ThickApps will not be able to [modify webpages](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Modify_a_web_page) which are not their own
+- Thick Apps are hosted over the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) (`dat://`)
+- Thick Apps will add more APIs designed to access the local device's resources
+- Thick Apps will not support [content scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts)
+- Thick Apps do not require [Web-accessible resources](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/web_accessible_resources) due to the dat:// hosting
