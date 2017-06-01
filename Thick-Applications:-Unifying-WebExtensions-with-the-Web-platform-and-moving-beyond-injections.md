@@ -3,9 +3,7 @@ The [WebExtensions API](https://developer.mozilla.org/en-US/Add-ons/WebExtension
  1. **WebExtensions are not browsable.** They must be installed manually or through vendor stores (ie addons.mozilla.org).
  2. **WebExtensions rely on page-injection.** Most extensions add behaviors to Websites by injecting 'content scripts' into pages.
 
-In Beaker, we want Web applications to work without remote hosts. We call this the ["Thick Web Applications"](https://beakerbrowser.com/docs/inside-beaker/thick-applications.html) model.
-
-This page will explore a proposal to use a subset of the WebExtensions API in Beaker to build the Thick Applications Model.
+In Beaker, we want Web applications to work without remote hosts. We call this the ["Thick Web Applications"](https://beakerbrowser.com/docs/inside-beaker/thick-applications.html) model. This page will explore a proposal to use a subset of the [WebExtensions API](https://developer.mozilla.org/en-US/Add-ons/WebExtensions) in Beaker to accomplish this goal.
 
 ## Compared to WebExtensions
 
@@ -17,7 +15,7 @@ This page will explore a proposal to use a subset of the WebExtensions API in Be
 
 **Differences**
 
-- ThickApps are hosted over the [Dat protocol(https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) (`dat://`)
+- ThickApps are hosted over the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) (`dat://`)
 - ThickApps will not support [content scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Content_scripts)
 - ThickApps do not require [Web-accessible resources](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/web_accessible_resources) due to the dat:// hosting
 - ThickApps will not be able to [intercept HTTP](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/Intercept_HTTP_requests) or generally hook into browser behavior
