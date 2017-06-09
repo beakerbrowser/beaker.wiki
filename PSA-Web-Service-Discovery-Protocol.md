@@ -20,5 +20,32 @@ PSA is a protocol for discovering Web service APIs. It empowers users to configu
 
 ## PSA Document
 
+A PSA Document is a JSON document. It includes objects which specify the service APIs available.
+
+Example:
+
+```json
+{
+  "PSA": 1,
+  "name": "My Example Service",
+  "description": "Demonstrates the PSA service document",
+  "url": "https://example.com/",
+  "apis": [{
+    "type": "http://api-spec.com/address-book",
+    "description": "Example.com's User Listing API",
+    "url": "https://example.com/v1/users"
+  }, {
+    "type": "http://api-spec.com/clock",
+    "description": "Get-current-time API",
+    "url": "https://example.com/v1/get-time"
+  }]
+}
+```
+
+The fields in depth:
+
 TODO
 
+## PSA Document Hosting
+
+Servers should host the PSA document at `/.well-known/psa`.
