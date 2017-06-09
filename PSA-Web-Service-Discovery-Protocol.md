@@ -3,7 +3,7 @@ PSA is a protocol for discovering Web service APIs. It empowers users to configu
 **Discovery flow:**
 
  - The User arrives at a site over HTTP.
- - The User-Agent automatically GETs the PSA document and presents its contents to the user.
+ - The User-Agent automatically downloads the PSA document and presents its contents to the user.
  - The User chooses services from the PSA document, which the User-Agent saves to an internal database.
 
 **Configuration flow:**
