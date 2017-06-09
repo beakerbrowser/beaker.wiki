@@ -14,7 +14,7 @@ PSA is a protocol for discovering Web service APIs. It empowers users to configu
 
 ## Motivation
 
-**Primary:** Beaker and [Hashbase](https://github.com/beakerbrowser/hashbase) are built with work together. Hashbase provides cloud hosting for Beaker archives. We want to enable interactions with Hashbase through Beaker's builtin interfaces. However, we do not want to hardwire Hashbase to the Beaker browser. PSA enables Beaker to discover and integrate with any service that adheres to Hashbase's protocols.
+**Primary:** Beaker and [Hashbase](https://github.com/beakerbrowser/hashbase) are built to work together. Hashbase provides cloud hosting for Beaker archives. We want to enable interactions with Hashbase through Beaker's builtin interfaces. However, we do not want to hardwire Hashbase to the Beaker browser. PSA enables Beaker to discover and integrate with any service that adheres to Hashbase's protocols.
 
 **Secondary:** Beaker can act as a matchmaker between Web services and installed applications. As the user browses, Beaker can present them with options to consume services discovered by PSA, perhaps by using compatible installed applications.
 
