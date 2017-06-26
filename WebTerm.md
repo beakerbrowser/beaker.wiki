@@ -139,8 +139,10 @@ Invocation:
 ```bash
 > concat (hello-world) (hello-world)
 Hello, world! Hello, world!
+
 > concat (change-case -u (hello-world)) (change-case -l (hello-world))
 HELLO, WORLD! hello, world!
+
 > change-case -u (change-case -l (change-case -u (hello-world)))
 HELLO, WORLD!
 ```
