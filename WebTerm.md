@@ -15,10 +15,133 @@ The "CLI" refers to the command-line interface (the UI and environment).
 
  - **Commands SHOULD** be executed in an isolated process, and communicate with the browser via IPC.
  - **Commands SHOULD** provide behaviors by interacting with the APIs provided by the browser.
- - **Commands SHOULD** be composable using `|` pipes.
+ - **Commands SHOULD** be composable using sub-invocations.
  - **Commands SHOULD NOT** be able to invoke other commands.
  - **Commands SHOULD** render their output to the CLI using HTML.
  - **Commands SHOULD NOT** be able to provide custom JS or CSS for their HTML output.
  - **Commands SHOULD** be easily installable and managed (similar to `npm install -g {command}` but with better management).
  - **Commands SHOULD** be invocable from secure URLs, without prior installation (similar to `wget <url> | bash`).
  - **Commands SHOULD** have a simple JS programming model which auto hydrates the execution environment and abstracts away all IPC.
+
+### Explaining the objectives: security and userspace model
+
+WebTerm is designed to be conservative in what it can express or compute. It should only invoke Javascript commands, which then execute against the browser's Web APIs.
+
+**We define elegance as simplicity, not power.**
+
+WebTerm's invocation syntax should be simple and obvious, and limit the number of edge-cases possible. Any "programming" should occur inside of a Javascript command. (The exact definition of "simple" will evolve as we understand the environment better. If conditionals or function definitions arrive in the shell language, then something has gone wrong.)
+
+## Example commands
+
+Here is a minimal hello world example:
+
+```js
+// hello-world.js
+function main () {
+  return 'Hello, world!'
+}
+```
+
+Invocation:
+
+```bash
+> hello-world
+Hello, world!
+```
+
+---
+
+**Arguments**
+
+All command scripts define a main() which accepts an options object and positional arguments, and returns a JS value or object. Here's an example which echos the arguments:
+
+```js
+// echo.js
+function main (opts, ...args) {
+  return JSON.stringify(opts) + args.join(' ')
+}
+```
+
+Invocation:
+
+```bash
+> echo -abc --hello world this is my echo
+{"a": true, "b": true, "c": true, "hello": "world"} this is my echo
+```
+
+---
+
+**Globals**
+
+A `globals` object provides information about the environment.
+
+```js
+// pwd.js
+function main () {
+  return globals.cwd
+}
+```
+Invocation:
+```bash
+> pwd
+//beakerbrowser.com/docs/
+```
+
+--
+
+**Rendering**
+
+The command may specify a `toHTML` function on the response object. This method will be invoked if/when the output is rendered to the cli.
+
+```js
+// hello-big-world.js
+function main () {
+  return {
+    hello: 'world',
+    toHTML: () => '<h1>HELLO WORLD!</h1>'
+  }
+}
+```
+
+The output can not include custom CSS. The CLI will provide a set of HTML constructs which it themes, and may even provided limited interactivity for exploring the output.
+
+---
+
+**Sub-invocations**
+
+Commands can be composed by sub-invocations.
+
+```js
+// change-case.js
+function main (opts, str) {
+  str = str.toString()
+  if (opts.u) return str.toUpperCase()
+  if (opts.l) return str.toLowerCase()
+  return str
+}
+```
+Invocation:
+```bash
+> change-case -u (hello-world)
+HELLO, WORLD!
+> change-case -l (change-case -u (hello-world))
+hello, world!
+> change-case -u (change-case -l (change-case -u (hello-world)))
+HELLO, WORLD!
+```
+
+This can be used multiple times in an invocation, and nested arbitrarily:
+
+```js
+// concat.js
+function main (opts, left, right) {
+  return left.toString() + ' ' + right.toString()
+}
+```
+Invocation:
+```bash
+> concat (hello-world) (hello-world)
+Hello, world! Hello, world!
+> concat (change-case -u (hello-world)) (change-case -l (hello-world))
+HELLO, WORLD! hello, world!
+```
