@@ -23,7 +23,7 @@ The "CLI" refers to the command-line interface (the UI and environment).
  - **Commands SHOULD** be invocable from secure URLs, without prior installation (similar to `wget <url> | bash`).
  - **Commands SHOULD** have a simple JS programming model which auto hydrates the execution environment and abstracts away all IPC.
 
-### Explaining the objectives: security and userspace model
+### Explaining the objectives
 
 WebTerm is designed to be conservative in what it can express or compute. It should only invoke Javascript commands, which then execute against the browser's Web APIs.
 
