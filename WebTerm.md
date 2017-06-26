@@ -109,7 +109,7 @@ The output can not include custom CSS. The CLI will provide a set of HTML constr
 
 **Sub-invocations**
 
-Commands can be composed by sub-invocations.
+Commands can be composed by sub-invocations. Sub-invocations are command-invocations which are wrapped in parenthesis: `'(' invocation ')'`. They will be evaluated, and their value will be substituted in-place of their parent invocation.
 
 ```js
 // change-case.js
@@ -124,10 +124,7 @@ Invocation:
 ```bash
 > change-case -u (hello-world)
 HELLO, WORLD!
-> change-case -l (change-case -u (hello-world))
-hello, world!
-> change-case -u (change-case -l (change-case -u (hello-world)))
-HELLO, WORLD!
+# this is equivalent to running change-case -u "Hello, world!"
 ```
 
 This can be used multiple times in an invocation, and nested arbitrarily:
@@ -144,4 +141,6 @@ Invocation:
 Hello, world! Hello, world!
 > concat (change-case -u (hello-world)) (change-case -l (hello-world))
 HELLO, WORLD! hello, world!
+> change-case -u (change-case -l (change-case -u (hello-world)))
+HELLO, WORLD!
 ```
