@@ -97,7 +97,6 @@ The command may specify a `toHTML` function on the response object. This method 
 // hello-big-world.js
 function main () {
   return {
-    hello: 'world',
     toHTML: () => '<h1>HELLO WORLD!</h1>'
   }
 }
