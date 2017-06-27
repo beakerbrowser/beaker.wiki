@@ -172,7 +172,7 @@ Commands may use the `terminal` API to provide interactivity during their invoca
 // new-profile.js
 async function main () {
   var name = await terminal.prompt('What is your name?')
-  var bio = await terminal.prompt('What's your bio?')
+  var bio = await terminal.prompt('What is your bio?')
   terminal.output(`You are ${name}. Bio: ${bio}`)
   var shouldPublish = await terminal.confirm('Publish?', true)
   if (shouldPublish) {
