@@ -1,4 +1,4 @@
-The Web Terminal provides power users with a familiar toolset for examining the system.
+The Web Terminal provides power users with a familiar toolset for examining the system. For more background information, [read this blog post](http://pfrazee.github.io/blog/reimagining-the-browser-as-a-network-os).
 
 *WebTerm is still in development. This wiki may be out of date.*
 
