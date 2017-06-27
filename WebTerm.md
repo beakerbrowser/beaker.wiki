@@ -84,7 +84,7 @@ function main () {
 Invocation:
 ```bash
 > pwd
-//beakerbrowser.com/docs/
+dat://beakerbrowser.com/docs/
 ```
 
 ---
