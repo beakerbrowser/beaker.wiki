@@ -109,7 +109,7 @@ The output can not include custom CSS. The CLI will provide a set of HTML constr
 
 **Sub-invocations**
 
-Commands can be composed by sub-invocations. Sub-invocations are command-invocations which are wrapped in parenthesis: `'(' invocation ')'`. They will be evaluated, and their value will be substituted in-place of their parent invocation.
+Commands can be composed by sub-invocations. Sub-invocations are command-invocations which are wrapped in parenthesis: `'(' invocation ')'`. They will be evaluated, and their value will be substituted in-place for their parent's invocation.
 
 ```js
 // change-case.js
@@ -145,4 +145,39 @@ HELLO, WORLD! hello, world!
 
 > change-case -u (change-case -l (change-case -u (hello-world)))
 HELLO, WORLD!
+```
+
+Sub-invocations are evaluated sequentially, to avoid potential races from side-effects (eg multiple sub-invocations using interactivity features).
+
+---
+
+**Async**
+
+Commands may be async.
+
+```js
+// wait1s.js
+async function main (opts) {
+  await new Promise(resolve => setTimeout(resolve, 1e3))
+}
+```
+
+---
+
+**Interactivity**
+
+Commands may use the `terminal` API to provide interactivity during their invocation.
+
+```js
+// new-profile.js
+async function main () {
+  var name = await terminal.prompt('What is your name?')
+  var bio = await terminal.prompt('What's your bio?')
+  terminal.output(`You are ${name}. Bio: ${bio}`)
+  var shouldPublish = await terminal.confirm('Publish?', true)
+  if (shouldPublish) {
+    await ...
+    terminal.output('Published')
+  }
+}
 ```
