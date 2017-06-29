@@ -64,7 +64,7 @@ An intent handler is always opened as a new page, and may be opened in a new tab
 
 ## History
 
-The concept of intents on the Web has two notable precedents. The first is through informal service implementations, such as [Twitter's Web Intents](https://dev.twitter.com/web/intents). The second is from a [now-dead chrome WebIntents API](https://en.wikipedia.org/wiki/Web_Intents). It's worth nothing that mobile OSes have a history of using intents ([Android](https://developer.android.com/reference/android/content/Intent.html), [iOS](https://developer.apple.com/documentation/sirikit/resolving_and_handling_intents)).
+The concept of intents on the Web has three notable precedents. The first is the informal service implementations, such as [Twitter's Web Intents](https://dev.twitter.com/web/intents). The second is a [now-dead Chrome WebIntents API](https://en.wikipedia.org/wiki/Web_Intents). The third is a [now-dead Firefox Web Activities API](https://wiki.mozilla.org/WebAPI/WebActivities). It's worth nothing that mobile OSes have a history of using intents ([Android](https://developer.android.com/reference/android/content/Intent.html), [iOS](https://developer.apple.com/documentation/sirikit/resolving_and_handling_intents)).
 
 All of these implementations have had an influence on this spec, but ultimately this spec is more in keeping with Twitter's interpretation of Web Intents.
 
