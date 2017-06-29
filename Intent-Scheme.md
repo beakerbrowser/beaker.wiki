@@ -7,13 +7,13 @@ Intents are an API for creating interactions between Web apps. They range from o
 An intent looks like this:
 
 ```
-intent:share:type=page:url={https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme}
+intent:share?type=page&url=https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme
 ```
 
 Intents are used like regular URLs, and can be used as the destination of forms.
 
 ```html
-<a href="intent:view:type=photo:url={dat://.../cat.png}">My cat!</a>
+<a href="intent:view?type=photo&url=dat://.../cat.png">My cat!</a>
 ```
 
 Any values POSTed in a form body are added as the parameters to the intent. This enables you to create convenient cross-domain form flows.
