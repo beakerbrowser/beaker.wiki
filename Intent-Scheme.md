@@ -43,7 +43,7 @@ The URI identifier signifies which intent action is being specified. Example ide
 
 ### Intent "Handlers"
 
-todo - installation, and routing of intent URLs to handlers
+TODO - installation, and routing of intent URLs to handlers. For reference see [Android: Intent Resolution](https://developer.android.com/reference/android/content/Intent.html#IntentResolution) and [WebActivities: Declarative Registration](https://wiki.mozilla.org/WebAPI/WebActivities#Declarative_registration)
 
 ### Intent API
 
