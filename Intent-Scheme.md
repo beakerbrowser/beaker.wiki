@@ -79,4 +79,4 @@ The Intents Scheme solves this with two changes:
  - URLs are "redirect-based." The URL `intent:share` will redirect to a `dat://` application using a 3xx code.
  - URLs are "parameterized." Rather than `intent:mail/user/bob`, it's `intent:mail?user=bob`.
 
-Parameterized URLs include enough information to provide effective fallback behaviors. Multiple apps can be queried for support of the intent-url, and a default application may be included in the url itself.
+Parameterized URLs include enough information to provide effective fallback behaviors. Multiple apps can be queried for support of the intent URL, and a default application may be included in the url itself.
