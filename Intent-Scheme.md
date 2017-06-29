@@ -34,6 +34,11 @@ However, an intent is not usable via Ajax! This is because all intents result in
 
 Intent URIs consist of an identifier, followed by a series of one or more parameters, the order of which is not significant, formatted in the same way as query strings that ordinarily terminate HTTP URLs.
 
+```
+intent = 'intent:' identifier query-params?
+identifier = [a-z][a-z-]*
+```
+
 The URI identifier signifies which intent action is being specified. Example identifiers might include "share", "edit", "view", "subscribe", "contact", and "publish".
 
 ### Intent "Handlers"
@@ -55,7 +60,7 @@ console.log(intent.toString())
 
 ### No "return to caller"
 
-An intent handler is always opened as a new page, and may be opened in a new tab using `target="_blank"`. It has no defined life-cycle or expectation of a "return value." The 
+An intent handler is always opened as a new page, and may be opened in a new tab using `target="_blank"`. It has no defined life-cycle or expectation of a "return value." The calling page should not expect feedback from the intent.
 
 ## History
 
