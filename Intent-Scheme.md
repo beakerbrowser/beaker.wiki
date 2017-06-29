@@ -30,7 +30,7 @@ However, an intent is not usable via Ajax! This is because all intents result in
 
 ## Details
 
-### Url Spec
+### URL Spec
 
 Intent URIs consist of an identifier, followed by a series of one or more parameters, the order of which is not significant, formatted in the same way as query strings that ordinarily terminate HTTP URLs.
 
