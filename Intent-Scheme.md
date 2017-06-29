@@ -7,13 +7,13 @@ Intents are special URIs used for creating interactions between Web apps. Their 
 An intent looks like this:
 
 ```
-intent:share?type=page&url=https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme
+intent:share?type=text/html&url=https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme
 ```
 
 Intents are used like regular URLs, and can be used as the destination of forms.
 
 ```html
-<a href="intent:view?type=photo&url=dat://.../cat.png">My cat!</a>
+<a href="intent:view?type=image/png&url=dat://.../cat.png">My cat!</a>
 ```
 
 Any values POSTed in a form body are added as the parameters to the intent. This enables you to create convenient cross-domain form flows.
@@ -32,17 +32,36 @@ However, an intent is not usable via Ajax! This is because all intents result in
 
 ### Url Spec
 
-todo
+Intent URIs consist of an identifier, followed by a series of one or more parameters, the order of which is not significant, formatted in the same way as query strings that ordinarily terminate HTTP URLs.
+
+The URI identifier signifies which intent action is being specified. Example identifiers might include "share", "edit", "view", "subscribe", "contact", and "publish".
 
 ### Intent "Handlers"
 
 todo - installation, and routing of intent URLs to handlers
 
+### Intent API
+
+For convenience, the browser will include a JS api for constructing and parsing intent URLs.
+
+```js
+var intent = new IntentURI('publish')
+intent.set('title', 'Intent Scheme Spec')
+intent.set('type', 'text/html')
+intent.set('url', 'https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme')
+console.log(intent.toString())
+// => 'intent:share?title=Intent%20Scheme%20Spec&type=text/html&url=https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme'
+```
+
+### No "return to caller"
+
+An intent handler is always opened as a new page, and may be opened in a new tab using `target="_blank"`. It has no defined life-cycle or expectation of a "return value." The 
+
 ## History
 
-The concept of intents on the Web has two notable precedents. The first is through informal service implementations, such as [Twitter's Web Intents](https://dev.twitter.com/web/intents). The second is from a [now-dead chrome WebIntents API](https://en.wikipedia.org/wiki/Web_Intents).
+The concept of intents on the Web has two notable precedents. The first is through informal service implementations, such as [Twitter's Web Intents](https://dev.twitter.com/web/intents). The second is from a [now-dead chrome WebIntents API](https://en.wikipedia.org/wiki/Web_Intents). It's worth nothing that mobile OSes have a history of using intents ([Android](https://developer.android.com/reference/android/content/Intent.html), [iOS](https://developer.apple.com/documentation/sirikit/resolving_and_handling_intents)).
 
-This spec is more in keeping with Twitter's interpretation of Web Intents.
+All of these implementations have had an influence on this spec, but ultimately this spec is more in keeping with Twitter's interpretation of Web Intents.
 
 ### Relationship to the [App Scheme Spec](App-Scheme)
 
