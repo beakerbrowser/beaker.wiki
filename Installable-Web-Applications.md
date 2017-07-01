@@ -40,18 +40,6 @@ To handle these use cases, we use an "install process." The installer shows the 
 
 Upon confirmation, the website is added to the installed applications, and is configured into the browser. Any behaviors which the application has requested, such as background scripts or intent handling, will be executed.
 
-#### On "nag" screens
-
-We should be careful to avoid nagging users about installation. Experience has shown that application developers will use every opportunity to escalate their presence to a user. See, for example, [the mobile app install nag banners](https://blog.branch.io/wp-content/uploads/2017/01/AppBannerExample.png) which users universally hate, but which sites continue to foist upon users.
-
-To solve this problem, we need to consider two angles: the ideal flow, and the potentials for abuse. If a page can generate banners or prompts at will, for instance, then they are certain to abuse it. (Banners are extremely naggy anyway.)
-
-Some countermeasures to consider: 
-
- 1) never uses popups or banners,
- 2) require a user action (click) to spawn the install screens, and
- 3) try to mimic flows that users don't mind, such as the registration/sign-in flow of existing web apps.
-
 ### Updates which require changes
 
 Sometimes applications need to change their configuration in the system. For instance, they may need to request additional permissions to system APIs.
@@ -111,7 +99,19 @@ Here are some key differentiators to help you distinguish this spec from the oth
  - (Compared to Progressive Web Apps) PWAs are designed to handle what happens when the hosting service isn't available. By contrast, this spec assumes there isn't a hosting service.
 
 
-## Experimental concepts
+## Post scripts
+
+### On "nag" screens
+
+We should be careful to avoid nagging users about installation. Experience has shown that application developers will use every opportunity to escalate their presence to a user. See, for example, [the mobile app install nag banners](https://blog.branch.io/wp-content/uploads/2017/01/AppBannerExample.png) which users universally hate, but which sites continue to foist upon users.
+
+To solve this problem, we need to consider two angles: the ideal flow, and the potentials for abuse. If a page can generate banners or prompts at will, for instance, then they are certain to abuse it. (Banners are extremely naggy anyway.)
+
+Some countermeasures to consider: 
+
+ 1) never uses popups or banners,
+ 2) require a user action (click) to spawn the install screens, and
+ 3) try to mimic flows that users don't mind, such as the registration/sign-in flow of existing web apps.
 
 ### Removing the need for installation: stricter sandboxes
 
