@@ -91,11 +91,13 @@ Web Intents ([spec](https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme))
 
 ### Single-origin policy
 
-Dat applications mimic the single-origin policy of http/s sites. All permissions are granted on the basis of origin, which is determined by the crytpographic ID of the site.
+Dat applications mimic the single-origin policy of http/s sites. All permissions are granted on the basis of origin, which is determined by the cryptographic ID of the site.
+
+If a site has a DNS shortname, the shortname will be resolved to the cryptographic ID. This means that changing the DNS mapping requires an update prompt by all end-users. The update prompt does not need to be *scary*; it can be similar to the update prompts used when a new capability is requested by an app (see "Updates which require changes," above).
 
 ### Application delivery
 
-Dat is a [secure delivery network](https://beakerbrowser.com/2017/06/19/cryptographically-secure-change-feeds.html). All updates are signed, and all files are referenced by a cryptographic hash.
+Dat is a secure delivery network. All updates are signed, and all files are referenced by a cryptographic hash. The network uses [a flattened merkle tree to ensure auditable uniform distribution](https://beakerbrowser.com/2017/06/19/cryptographically-secure-change-feeds.html), similar to the system employed by Certificate Transparency.
 
 ### Content Security Policies
 
@@ -138,3 +140,10 @@ When users are scared to do something, then the Web loses some of its vibrancy. 
 
 (Permission should be implicitly granted through trusted interfaces.)
 
+### Alternative application models
+
+As has been often said, the GUI model was a boon to end-users, but it required developers to pay a heavy price. Building GUI applications is a tedious task.
+
+To create simpler, more productive programming environments, we can create more constrained application models. An example of this is the [Web Terminal](https://github.com/beakerbrowser/beaker/wiki/WebTerm) spec, which makes it simple to create command-line styles of applications.
+
+As we progress the browser environment, we should look for additional ways to create useful constrained environments, and therefore enable new and simpler programming models.
