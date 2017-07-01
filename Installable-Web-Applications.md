@@ -4,7 +4,7 @@ With the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-p
 
 With no host attached to the address of websites, we have a unique opportunity to expand on the applications model of the Web. Instead of considering the HTML/JS/CSS assets as the frontend to a host service, we can treat that bundle as a complete application. There is no backend; only the local computer and its APIs.
 
-In this wiki, we explore how the browser can structure the experience of peer-to-peer applications for users, and how it can provide a replacement for the services-based architecture.
+In this wiki, we informally explore how the browser can structure the experience of peer-to-peer applications for users, and how it can provide a replacement for the services-based architecture. Accomplishing this will require adding new capabilities which enable more local computation and which compose interactions between the user's apps. 
 
 
 ## The application model
@@ -23,7 +23,7 @@ Loading a website over the Dat network is as simple as it is over HTTPS. However
 
 To handle these use cases, we use an "install process." The installer shows the user how the application will modify their system, and gives them an opportunity to confirm or deny the update.
 
-Upon confirmation, the website is added to the installed applications, and is configured into the browser.
+Upon confirmation, the website is added to the installed applications, and is configured into the browser. Any behaviors which the application has requested, such as background scripts or intent handling, will be executed.
 
 ### Updates which require changes
 
