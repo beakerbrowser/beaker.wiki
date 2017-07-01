@@ -9,59 +9,52 @@ In this wiki, we explore how the browser can structure the experience of peer-to
 
 ## The application model
 
-### Dat Archives
+### Dat archives
 
-TODO
+Dat archives are a bundle of files. They encode a full file-listing, as well as a history of changes to the archive. Downloaders can scroll through the entire archive's contents and version history, and then download individual files on-demand.
 
 ### Manifest file
 
-TODO
+At `/dat.json`, a Dat archive encodes the standard manifest file. The manifest file format is still in development, but is currently [documented here](https://beakerbrowser.com/docs/apis/manifest.html). Future versions will be based on the [Web Extensions Manifest](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json) and the [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest).
 
 ### Installation
 
-TODO
+Loading a website over the Dat network is as simple as it is over HTTPS. However, some APIs and behaviors require permission from the user. For instance, an application may want to be added to a menu, manage the user's files, or handle Web intents.
 
+To handle these use cases, we use an "install process." The installer shows the user how the application will modify their system, and gives them an opportunity to confirm or deny the update.
 
-## The user experience
+Upon confirmation, the website is added to the installed applications, and is configured into the browser.
 
-### Installed applications
+### Updates which require changes
 
-TODO
+Sometimes applications need to change their configuration in the system. For instance, they may need to request additional permissions to system APIs.
 
-### Launchers and "plumbers"
+If an update doesn't change their configuration, then the update happens automatically, in the background.
 
-TODO
-
-### Installation screens
-
-TODO
+However, if a config or permission change is required, the user will be prompted to accept the update and its changes. (Declining is an option.)
 
 
 ## Replacing services
 
 ### New APIs
 
-TODO
+Beaker adds a set of new APIs which give safe access to the device's resources. Some APIs are automatically available, and some others require permissions.
+
+To avoid doing harm to the HTTPS ecosystem, these APIs are only available from websites served by Dat.
 
 ### Filesystem access
 
-TODO
+Beaker uses sandboxed folders on the parent operating-system to create a virtual filesystem. Disk usage is constrained by a quotas system.
+
+Applications may access the virtual filesystem using new APIs, and are expected to prefer the local device over remote services, when possible.
 
 ### Peer-to-peer networking
 
-TODO
+The Dat protocol enables networked file-sharing within Beaker's filesystem. In addition to this, Beaker will expose multiple other peer-to-peer networking tools, such as distributed log structures, key-value databases, and data channels.
 
-### Browser hooks
+The peer-to-peer network provides an alternative solution to services. Whenever possible, applications should connect to users' devices directly.
 
-TODO
-
-### Web Intents
-
-TODO
-
-### Configuration
-
-TODO
+Office software is an area that could benefit greatly from peer-to-peer networking, because no data-aggregation is needed, and privacy has a big impact to users.
 
 
 ## Security model
@@ -99,3 +92,19 @@ Here are some key differentiators to help you distinguish this wiki from the oth
  - (Compared to Web Extensions) This wiki does not allow as many changes to the browser as Web Extensions allow. The goal is to run more powerful Web applications, not to modify the browser.
  - (Compared to Electron) This wiki runs applications on a common browser runtime, unlike Electron, which bundles the runtime with each application. That said, we <3 Electron, because that's what we're built on.
  - (Compared to Progressive Web Apps) PWAs are designed to handle what happens when the hosting service isn't available. By contrast, this wiki assumes there isn't a hosting service.
+
+
+## Experimental concepts
+
+### Strict network sandboxing
+
+Web and mobile platforms have trained users to be concerned about sharing information with their applications, because of the risk that apps will steal their data. 
+
+There's probably no user that is happy to share their contacts with Uber, for instance. (Sorry Uber. It's the truth.)
+
+This problem exists because the platforms are not creating a safe enough environment. Uber may have some really great reasons for accessing the contact list - helping friends coordinate their rides, for instance - but because there's no guarantee that Uber *can't* steal the user's contacts, then users have to assume *they will* steal the data. (Again, apologies to Uber.)
+
+When users are scared to do something, then the Web loses some of its vibrancy. We need an environment where users feel safe to take risks, and try something new, or innovation will simply stall. Ideally, such an environment would never have a interface that resembles a "permissions request."
+
+(Permission should be implicitly granted through trusted interfaces.)
+
