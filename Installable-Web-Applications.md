@@ -103,16 +103,15 @@ Dat is a secure delivery network. All updates are signed, and all files are refe
 
 ### Content Security Policies
 
-By default, a Dat application is not allowed to access the http/s services. It cannot embed assets from http/s, or use Ajax to contact an http/s service. All access to the network must be specially requested of the user.
+By default, a Dat application is not allowed to access HTTP/S services. It cannot embed assets from HTTP/S, or use Ajax to contact an HTTP/S service. All access to the network must be specially requested of the user.
 
-A Dat application *can* access the dat network. It can embed assets from other dats, and it can read other Dats using Ajax or the Web APIs. Writing permission must be granted specially.
+A Dat application *can* access the Dat network. It can embed assets from other Dat archives, and it can read other Dat archives using Ajax or the Web APIs. Writing permission must be granted specially.
 
 A deeper discussion of this topic lives [at this wiki page](https://github.com/beakerbrowser/beaker/wiki/Is-Dat-%22Secure-P2P%3F%22#dat-network-csp).
 
-
 ## History
 
-Installable Web Applications have a history with many other technologies:
+Installable Web Applications share a history with many other technologies:
 
  - Chrome Apps, which provided installable desktop applications on top of Chrome's runtime
  - Electron, which packages HTML/JS/CSS apps with Chromium to act as independent desktop applications
