@@ -1,10 +1,16 @@
 *This spec is a work in progress.*
 
+The [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) introduces new opportunities to expand the Web applications model, and to remove the Web's dependency on a services-based architecture.
+
+To capitalize on this, we need to create new flows, APIs, and concepts. This spec explores a new "installable" Web application, and how we can replace services in practice with a richer local environment.
+
+
+## Background
+
 With the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html), we substitute hosting services with a peer-to-peer network. This changes how websites are addressed: instead of using an IP address, the browser accepts a cryptographic ID, and then queries the network for any available hosts. The "host" is therefore interchangeable.
 
-With no host attached to the address of websites, we have a unique opportunity to expand on the applications model of the Web. Instead of considering the HTML/JS/CSS assets as the frontend to a host service, we can treat that bundle as a complete application. There is no backend; only the local computer and its APIs.
+With no host attached to the address of websites, we can stop thinking of an app as a thin client. Instead of considering the HTML/JS/CSS assets as the frontend to a host service, we can treat that bundle as the complete application. There is no backend; only the local computer and its APIs.
 
-In this spec, we informally explore how the browser can structure the experience of peer-to-peer applications for users, and how it can provide a replacement for the services-based architecture. Accomplishing this will require adding new capabilities which enable more local computation and which compose interactions between the user's apps. 
 
 
 ## The application model
@@ -129,7 +135,7 @@ Here are some key differentiators to help you distinguish this spec from the oth
 
 ## Experimental concepts
 
-### Strict network sandboxing
+### Removing the need for installation: stricter sandboxes
 
 Web and mobile platforms have trained users to be concerned about sharing information with their applications, because of the risk that apps will steal their data. 
 
@@ -137,13 +143,17 @@ There's probably no user that is happy to share their contacts with Uber, for in
 
 This problem exists because the platforms are not creating a safe enough environment. Uber may have some really great reasons for accessing the contact list - helping friends coordinate their rides, for instance - but because there's no guarantee that Uber *can't* steal the user's contacts, then users have to assume *they will* steal the data. (Again, apologies to Uber.)
 
-When users are scared to do something, then the Web loses some of its vibrancy. We need an environment where users feel safe to take risks, and try something new, or innovation will simply stall. Ideally, such an environment would never have a interface that resembles a "permissions request."
+When users are scared to do something, then the Web loses some of its vibrancy.
 
-(Permission should be implicitly granted through trusted interfaces.)
+Ideally, it would be possible to create a special-case execution model which is completely constrained to the local device, and which protects dangerous mutations, but which gives the application free access to the user's data.
 
-### Alternative application models
+Ideally, such an environment would never have a interface that resembles a "permissions request." Permission would instead be granted through flows that involve trusted interfaces.
 
-As has been often said, the GUI model was a boon to end-users, but it required developers to pay a heavy price. Building GUI applications is a tedious task.
+For example: an application might have full access to read the user's contacts, but no ability to change them. If, however, a change is required, it could use a Web Intent flow to direct the user to the central contact-management app, with a prompt to affect a change. After completion, the user would return to the previous page.
+
+### Looking to the future: alternative application models
+
+As has been often said, the GUI was a boon to end-users, but it required developers to pay a heavy price. Building GUI applications is a tedious task.
 
 To create simpler, more productive programming environments, we can create more constrained application models. An example of this is the [Web Terminal](https://github.com/beakerbrowser/beaker/wiki/WebTerm) spec, which makes it simple to create command-line styles of applications.
 
