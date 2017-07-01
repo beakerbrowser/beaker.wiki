@@ -1,10 +1,10 @@
-*This wiki is a work in progress.*
+*This spec is a work in progress.*
 
 With the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html), we substitute hosting services with a peer-to-peer network. This changes how websites are addressed: instead of using an IP address, the browser accepts a cryptographic ID, and then queries the network for any available hosts. The "host" is therefore interchangeable.
 
 With no host attached to the address of websites, we have a unique opportunity to expand on the applications model of the Web. Instead of considering the HTML/JS/CSS assets as the frontend to a host service, we can treat that bundle as a complete application. There is no backend; only the local computer and its APIs.
 
-In this wiki, we informally explore how the browser can structure the experience of peer-to-peer applications for users, and how it can provide a replacement for the services-based architecture. Accomplishing this will require adding new capabilities which enable more local computation and which compose interactions between the user's apps. 
+In this spec, we informally explore how the browser can structure the experience of peer-to-peer applications for users, and how it can provide a replacement for the services-based architecture. Accomplishing this will require adding new capabilities which enable more local computation and which compose interactions between the user's apps. 
 
 
 ## The application model
@@ -119,12 +119,12 @@ Installable Web Applications share a history with many other technologies:
  - Progressive Web Apps, which enables Web applications to install offline behaviors
  - Firefox OS, which was an attempt to out-Android Android using the Web platform
 
-Here are some key differentiators to help you distinguish this wiki from the others:
+Here are some key differentiators to help you distinguish this spec from the others:
 
- - (Compared to Chrome Apps and Firefox OS) This wiki delivers applications using an ownerless peer-to-peer network. Therefore, there's no reliance on a vendor's Webstore or delivery service.
- - (Compared to Web Extensions) This wiki does not allow as many changes to the browser as Web Extensions allow. The goal is to run more powerful Web applications, not to modify the browser.
- - (Compared to Electron) This wiki runs applications on a common browser runtime, unlike Electron, which bundles the runtime with each application. That said, we <3 Electron, because that's what we're built on.
- - (Compared to Progressive Web Apps) PWAs are designed to handle what happens when the hosting service isn't available. By contrast, this wiki assumes there isn't a hosting service.
+ - (Compared to Chrome Apps and Firefox OS) This spec delivers applications using an ownerless peer-to-peer network. Therefore, there's no reliance on a vendor's Webstore or delivery service.
+ - (Compared to Web Extensions) This spec does not allow as many changes to the browser as Web Extensions allow. The goal is to run more powerful Web applications, not to modify the browser.
+ - (Compared to Electron) This spec runs applications on a common browser runtime, unlike Electron, which bundles the runtime with each application. That said, we <3 Electron, because that's what we're built on.
+ - (Compared to Progressive Web Apps) PWAs are designed to handle what happens when the hosting service isn't available. By contrast, this spec assumes there isn't a hosting service.
 
 
 ## Experimental concepts
