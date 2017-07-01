@@ -21,7 +21,7 @@ The manifest file format is still in development, but is currently [documented h
 
 ### Installation
 
-Loading a website over the Dat network is as simple as it is over HTTPS. However, some APIs and behaviors require permission from the user. For instance, an application may want to be added to a menu, manage the user's files, or handle Web intents.
+Loading a website over the Dat network is instant. However, some APIs and behaviors require permission from the user. For instance, an application may want to be added to a menu, manage the user's files, or handle Web intents.
 
 To handle these use cases, we use an "install process." The installer shows the user how the application will modify their system, and gives them an opportunity to confirm or deny the update.
 
