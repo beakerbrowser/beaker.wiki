@@ -50,7 +50,7 @@ However, if a config or permission change is required, the user will be prompted
 
 ### New APIs
 
-Beaker adds a set of new APIs which give safe access to the device's resources. (At time of writing, only DatArchive is implemented.) Examples include 
+The APIs which installation can request should give safe access to the device's resources. Examples include 
 
  1) the network data structures, such as [DatArchive](https://beakerbrowser.com/docs/apis/dat.html), DatFeed, and DatTable, 
  2) browser hooks, such as Web Intents, [background scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/background), and UI elements (see [browser_action](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/browser_action) and [page_action](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/page_action)), and
