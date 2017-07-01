@@ -7,7 +7,7 @@ This spec explores a new "installable" Web application.
 **Key concepts:**
 
  - Dat sites possess manifest files, located at `/dat.json`.
- - Dat sites may request special APIs in the manifest. Doing so requires an installation flow.
+ - Dat sites may request special APIs in the manifest. Doing so requires an installation step before the APIs are granted.
  - The runtime environment will be expanded to support more powerful local behaviors, such as access to the filesystem, browser UI hooks, TCP/UDP sockets, and the peer-to-peer network.
 
 
