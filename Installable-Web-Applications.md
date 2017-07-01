@@ -11,7 +11,7 @@ In this wiki, we informally explore how the browser can structure the experience
 
 ### Dat archives
 
-Dat archives are a bundle of files. They encode a full file-listing, as well as a history of changes to the archive. Downloaders can scroll through the entire archive's contents and version history, and then download individual files on-demand.
+Dat archives are a bundle of files. They encode a full file-listing, as well as a history of changes to the archive. Downloaders can scroll through the contents and version history, and then download individual files on-demand.
 
 ### Manifest file
 
