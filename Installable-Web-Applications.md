@@ -20,7 +20,7 @@ With no host attached to the address of websites, we can stop thinking of an app
 On this basis, it's suitable to think of Dat applications as a hybrid of desktop and web applications. Beaker's objective is to provide the extra capabilities necessary for Dat applications to do useful work.
 
 
-## The application model
+## Adding "installation" to the Web
 
 By default, Dat sites behave as regular websites. If they wish to request special behaviors and permissions, they must do so through their manifest file, and get the confirmation of the user (installation).
 
