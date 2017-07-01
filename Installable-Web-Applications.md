@@ -2,7 +2,7 @@
 
 The [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) introduces a new opportunity to remove the Web's dependency on services. To do so, we need to create new APIs, interfaces, and execution models for the Web application.
 
-This spec explores a new "installable" Web application, and how we can replace services using a richer runtime environment.
+This spec explores a new "installable" Web application.
 
 **Key concepts:**
 
