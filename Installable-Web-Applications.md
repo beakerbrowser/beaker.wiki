@@ -9,7 +9,7 @@ This spec explores a new "installable" Web application, and how we can replace s
 
 With the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html), we substitute hosting services with a peer-to-peer network. This changes how websites are addressed: instead of using an IP address, the browser accepts a cryptographic ID, and then queries the network for any available hosts. The "host" is therefore interchangeable.
 
-With no host attached to the address of websites, we can stop thinking of an app as a thin client. Instead of considering the HTML/JS/CSS assets as the frontend to a host service, we can treat that bundle as the complete application. There is no backend; only the local computer and its APIs.
+With no host attached to the address of websites, we can stop thinking of an app as a thin client. Instead, we can treat the HTML/JS/CSS bundle as a complete application. There is no backend; only the local computer and its APIs.
 
 
 
