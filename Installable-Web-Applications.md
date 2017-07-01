@@ -17,13 +17,12 @@ With the [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-p
 
 With no host attached to the address of websites, we can stop thinking of an app as a thin client. Instead, we can treat the HTML/JS/CSS bundle as a complete application. There is no backend; only the local computer and its APIs.
 
+On this basis, it's suitable to think of Dat applications as a hybrid of desktop and web applications. Beaker's objective is to provide the extra capabilities necessary for Dat applications to do useful work.
 
 
 ## The application model
 
-### Dat archives
-
-Dat archives are a bundle of files. They encode a full file listing, as well as a history of changes to the archive. Downloaders can scroll through the contents and version history, and then download individual files on-demand.
+By default, Dat sites behave as regular websites. If they wish to request special behaviors and permissions, they must do so through their manifest file, and get the confirmation of the user (installation).
 
 ### Manifest file
 
@@ -61,9 +60,6 @@ If an update doesn't change their configuration, then the update happens automat
 
 However, if a config or permission change is required, the user will be prompted to accept the update and its changes. (Declining is an option.)
 
-
-## Replacing services
-
 ### New APIs
 
 Beaker adds a set of new APIs which give safe access to the device's resources. (At time of writing, only DatArchive is implemented.) Examples include 
@@ -74,31 +70,7 @@ Beaker adds a set of new APIs which give safe access to the device's resources. 
 
 Some APIs are automatically available, and some others require permissions. (To avoid doing harm to the HTTPS ecosystem, these APIs are only available from websites served over Dat.)
 
-### Filesystem access
 
-Beaker uses sandboxed folders on the parent operating-system to create a virtual filesystem. Disk usage is constrained by a quotas system.
-
-Applications may access the virtual filesystem using the [DatArchive](https://beakerbrowser.com/docs/apis/dat.html) API, and are expected to prefer the local device over remote services, when possible.
-
-### Peer-to-peer networking
-
-The Dat protocol enables networked filesharing within Beaker's filesystem. In addition to this, Beaker will expose multiple other peer-to-peer networking tools, such as distributed log structures (DatFeed), key-value databases (DatTable), and data channels (using WebRTC).
-
-The peer-to-peer network provides an alternative solution to services. Whenever possible, applications should connect to users' devices directly.
-
-Office software is an area that could benefit greatly from peer-to-peer networking, because no data-aggregation is needed, and privacy is a positive value to users.
-
-### Service discovery
-
-Though Beaker shifts the focus away from service-based architectures, it is still likely that services will be needed. It is important in this case to provide the same level of indirection which cryptographic IDs give to peer-to-peer websites; applications should never hardcode a hostname, if possible.
-
-In this case, indirection is provided through configuration via the [PSA Service Discovery Protocol](https://github.com/beakerbrowser/beaker/wiki/PSA-Web-Service-Discovery-Protocol). Applications query the browser for services which the user has previously "installed."
-
-In some cases, the browser may provide APIs which wrap around the service interactions. For instance, the installed Public Peer service, e.g., [Hashbase](https://hashbase.io), might be automatically integrated into a `archives.uploadTo()` API.
-
-### Web Intents
-
-Web Intents ([spec](https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme)) are a mechanism for composing interactions between applications. They require prior registration, which occurs in the installation process.
 
 
 ## Security model
