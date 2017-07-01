@@ -40,23 +40,36 @@ However, if a config or permission change is required, the user will be prompted
 
 ### New APIs
 
-Beaker adds a set of new APIs which give safe access to the device's resources. Some APIs are automatically available, and some others require permissions.
+Beaker adds a set of new APIs which give safe access to the device's resources. (At time of writing, only DatArchive is implemented.) Examples include 
 
-To avoid doing harm to the HTTPS ecosystem, these APIs are only available from websites served by Dat.
+ 1) the network data structures, such as [DatArchive](https://beakerbrowser.com/docs/apis/dat.html), DatFeed, and DatTable, 
+ 2) browser hooks, such as Web Intents, [background scripts](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/background), and UI elements (see [browser_action](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/browser_action) and [page_action](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json/page_action)), and
+ 3) low level APIs, such as TCPSocket and UDPSocket
+
+Some APIs are automatically available, and some others require permissions. (To avoid doing harm to the HTTPS ecosystem, these APIs are only available from websites served over Dat.)
 
 ### Filesystem access
 
 Beaker uses sandboxed folders on the parent operating-system to create a virtual filesystem. Disk usage is constrained by a quotas system.
 
-Applications may access the virtual filesystem using new APIs, and are expected to prefer the local device over remote services, when possible.
+Applications may access the virtual filesystem using the [DatArchive](https://beakerbrowser.com/docs/apis/dat.html) API, and are expected to prefer the local device over remote services, when possible.
 
 ### Peer-to-peer networking
 
-The Dat protocol enables networked file-sharing within Beaker's filesystem. In addition to this, Beaker will expose multiple other peer-to-peer networking tools, such as distributed log structures, key-value databases, and data channels.
+The Dat protocol enables networked file-sharing within Beaker's filesystem. In addition to this, Beaker will expose multiple other peer-to-peer networking tools, such as distributed log structures (DatFeed), key-value databases (DatTable), and data channels (using WebRTC).
 
 The peer-to-peer network provides an alternative solution to services. Whenever possible, applications should connect to users' devices directly.
 
-Office software is an area that could benefit greatly from peer-to-peer networking, because no data-aggregation is needed, and privacy has a big impact to users.
+Office software is an area that could benefit greatly from peer-to-peer networking, because no data-aggregation is needed, and privacy is a positive value to users.
+
+### Service discovery
+
+Though Beaker shifts the focus away from service-based architectures, it is still likely that services will be needed. It is important in this case to provide the same level of indirection which cryptographic IDs give to peer-to-peer websites; applications should never hardcode a hostname, if possible.
+
+In this case, indirection is provided through configuration via the [PSA Service Discovery Protocol](https://github.com/beakerbrowser/beaker/wiki/PSA-Web-Service-Discovery-Protocol). Applications query the browser for services which the user has previously "installed."
+
+In some cases, the browser may provide APIs which wrap around the service interactions. For instance, the installed Public Peer service (eg [Hashbase](https://hashbase.io)) might be automatically integrated into a `archives.uploadTo()` API.
+
 
 
 ## Security model
