@@ -11,7 +11,7 @@ In this wiki, we informally explore how the browser can structure the experience
 
 ### Dat archives
 
-Dat archives are a bundle of files. They encode a full file-listing, as well as a history of changes to the archive. Downloaders can scroll through the contents and version history, and then download individual files on-demand.
+Dat archives are a bundle of files. They encode a full file listing, as well as a history of changes to the archive. Downloaders can scroll through the contents and version history, and then download individual files on-demand.
 
 ### Manifest file
 
@@ -70,7 +70,7 @@ Applications may access the virtual filesystem using the [DatArchive](https://be
 
 ### Peer-to-peer networking
 
-The Dat protocol enables networked file-sharing within Beaker's filesystem. In addition to this, Beaker will expose multiple other peer-to-peer networking tools, such as distributed log structures (DatFeed), key-value databases (DatTable), and data channels (using WebRTC).
+The Dat protocol enables networked filesharing within Beaker's filesystem. In addition to this, Beaker will expose multiple other peer-to-peer networking tools, such as distributed log structures (DatFeed), key-value databases (DatTable), and data channels (using WebRTC).
 
 The peer-to-peer network provides an alternative solution to services. Whenever possible, applications should connect to users' devices directly.
 
