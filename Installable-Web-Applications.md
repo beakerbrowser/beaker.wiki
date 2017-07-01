@@ -15,7 +15,9 @@ Dat archives are a bundle of files. They encode a full file-listing, as well as 
 
 ### Manifest file
 
-At `/dat.json`, a Dat archive encodes the standard manifest file. The manifest file format is still in development, but is currently [documented here](https://beakerbrowser.com/docs/apis/manifest.html). Future versions will be based on the [Web Extensions Manifest](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json) and the [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest).
+At `/dat.json`, a Dat archive encodes the standard manifest file. This manifest defines standard metadata such as name and description, and also outlines any special capabilities which the application requires.
+
+The manifest file format is still in development, but is currently [documented here](https://beakerbrowser.com/docs/apis/manifest.html). Future versions will be based on the [Web Extensions Manifest](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/manifest.json) and the [Web App Manifest](https://developer.mozilla.org/en-US/docs/Web/Manifest).
 
 ### Installation
 
