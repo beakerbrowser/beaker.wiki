@@ -4,7 +4,7 @@ The [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protoc
 
 This spec explores a new "installable" Web application, and how we can replace services using a richer runtime environment.
 
-Key concepts:
+**Key concepts:**
 
  - Dat sites possess manifest files, located at `/dat.json`.
  - Dat sites may request special APIs in the manifest. Doing so requires an installation flow.
