@@ -1,6 +1,6 @@
 *This spec is a work in progress.*
 
-The [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) introduces new opportunities to expand the Web applications model, and to remove the Web's dependency on a services-based architecture.
+The [Dat protocol](https://beakerbrowser.com/docs/inside-beaker/dat-files-protocol.html) introduces new opportunities to expand the Web applications model and remove the Web's dependency on a services-based architecture.
 
 To capitalize on this, we need to create new flows, APIs, and concepts. This spec explores a new "installable" Web application, and how we can replace services in practice with a richer local environment.
 
