@@ -82,7 +82,7 @@ Though Beaker shifts the focus away from service-based architectures, it is stil
 
 In this case, indirection is provided through configuration via the [PSA Service Discovery Protocol](https://github.com/beakerbrowser/beaker/wiki/PSA-Web-Service-Discovery-Protocol). Applications query the browser for services which the user has previously "installed."
 
-In some cases, the browser may provide APIs which wrap around the service interactions. For instance, the installed Public Peer service (eg [Hashbase](https://hashbase.io)) might be automatically integrated into a `archives.uploadTo()` API.
+In some cases, the browser may provide APIs which wrap around the service interactions. For instance, the installed Public Peer service, e.g., [Hashbase](https://hashbase.io), might be automatically integrated into a `archives.uploadTo()` API.
 
 ### Web Intents
 
