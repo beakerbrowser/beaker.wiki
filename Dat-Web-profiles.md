@@ -156,13 +156,13 @@ The installation flow does not cover access-control to Dat archives. For that, w
 
 In the signin flow, we give the user the option to choose from one of their profile archives. This is presented by at `beaker://signin`. (Signin is triggered by the application, only after a user-click.)
 
-![profile selection](https://i.imgur.com/lJlC7hw.jpg)
+![profile selection](https://i.imgur.com/lJlC7hw.jpg?cache=1)
 
 Each entry represents a profile archive. In addition to the title and avatar, the profiles are given a "label." This label is stored internally and kept private. It helps the user differentiate between the profiles.
 
 If the user wants to create a new profile, they can. Ideally, there would be a third option of a "throw-away profile," so that users can easily try a new piece of software.
 
-![profile creation](https://i.imgur.com/iJXZQiL.jpg)
+![profile creation](https://i.imgur.com/iJXZQiL.jpg?cache=1)
 
 Once the user signs into a profile for an application, the browser grants the app full read/write access to the profile's data archives.
 
