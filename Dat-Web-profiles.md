@@ -1,3 +1,5 @@
+# Dat Web profiles
+
 One of Beaker's goals is to give users more control over their personal data. Beaker is able to accomplish this using the Dat p2p files protocol. Dat moves data authority into the user's devices, solving the issue of data silos on the Web.
 
 Adding more personal authority creates new challenges. Before, Web services would manage your data for you. Now, without services, you have to manage your own data.
@@ -133,7 +135,20 @@ For more information, see "Signin flow" under application archives.
 
 ## Application archives
 
-TODO
+Application archives are loosely defined as any archive that contains executable code (HTML + JS).
+
+Applications can use the `UserSession` API to create sessions with the user's profiles. Sessions grant the app temporary access to the profile's data archives, for both reading and writing.
+
+### UserSession API
+
+```js
+var session = await UserSession.fetch() // get the session
+session.isActive // bool, is the user signed in?
+await session.requestSignin() // request an active session
+await session.signout() // end the session
+session.getProfile() // get the profile information: {url, username, avatar}
+session.getDataset(name) // get one of the requested data archives
+```
 
 ### Signin flow
 
@@ -151,15 +166,32 @@ If the user wants to create a new profile, they can. Ideally, there would be a t
 
 ![profile creation](TODO)
 
-Once the user signs into a profile for an application, the browser grants the app full read/write access to the profile's data archives. That enables the application 
+Once the user signs into a profile for an application, the browser grants the app full read/write access to the profile's data archives.
 
 ### `/dat.json` Application manifest fields
 
-TODO
+Applications that want to access the datasets on user profiles need to specify which datasets in their `/dat.json` manifest. The user will be presented with the list of datasets during signin. Upon signin, if a dataset of the given type does not exist yet, it will be created with the title given in the app manifest.
 
-### UserSession API
+The application adds the following attributes:
 
-TODO
+ - `datasets`. Object. Each key is the id of a dataset. The values are objects with the following values:
+   - `type`. String. A URL identifying the type of the dataset.
+   - `title`. String. A suggested title for the dataset on creation.
+
+Example:
+
+```json
+{
+  "datasets": {
+    "statusFeed": {
+      "type": "https://example.com/statusfeed",
+      "title": "Status feed"
+    }
+  }
+}
+```
+
+The datasets can be accessed using `UserSession#getDataset()`.
 
 #### Example login / logout
 
@@ -173,7 +205,7 @@ async function setup () {
   // fetch a session object
   // this may already be setup from a previous run
   // or it may be a totally new session
-  // sess.active tells us which it is
+  // sess.isActive tells us which it is
   sess = await UserSession.fetch()
   updateUI()
 }
@@ -196,7 +228,7 @@ function renderLogin () {
   // (notice that onLogin works for both usecases)
   return yo`<div class="login">
     ${loginErr ? yo`<span class="error">${loginErr.toString()}</span>` : ''}
-    <button onclick=${onLogin}>${sess.active ? 'Change profile' : 'Log in'}</button>
+    <button onclick=${onLogin}>${sess.isActive ? 'Change profile' : 'Log in'}</button>
   </div>`
 }
 
@@ -204,7 +236,7 @@ function renderProfile () {
   // the ui for the user's profile
   // renders nothing if not signed in
   // renders the configured profile info if active
-  if (!sess.active) {
+  if (!sess.isActive) {
     return ''
   }
 
@@ -223,7 +255,7 @@ async function onLogin () {
   // then renders
   try {
     loginErr = null
-    await sess.requestLogin()
+    await sess.requestSignin()
   } catch (e) {
     loginErr = e
   }
@@ -231,34 +263,29 @@ async function onLogin () {
 }
 ```
 
-#### Example of finding and publishing user data
+#### Example of publishing user data
 
-In the dat.json manifest:
+In the application's dat.json manifest:
 
 ```json
 {
   ...
-  "archives": [{
-    "id": "statusFeed",
-    "title": "Statuses"
-    "description": "Your social feed",
-    "rel": "https://example.com/statusfeed"
-  }],
+  "datasets": {
+    "statusFeed": {
+      "type": "https://example.com/statusfeed",
+      "title": "Status feed"
+    }
+  },
   ...
 }
 ```
 
+In the application's code:
 
 ```js
 try {
-  // login and request the status feed
-  await sess.requestLogin()
-  var statusFeed = await sess.getArchive('statusFeed')
-
-  // read/write
+  var statusFeed = await sess.getDataset('statusFeed')
   await statusFeed.writeFile('/statuses/${Date.now()}.txt', 'Just signed in!')
-  var statusFiles = await statusFeed.readdir('/statuses')
-  // ...
 } catch (err) {
   // ...
 }
