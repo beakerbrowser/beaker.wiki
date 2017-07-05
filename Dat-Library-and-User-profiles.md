@@ -1,6 +1,4 @@
-One of Beaker's goals is to give users more control over their personal data.
-
-Adding more personal authority creates new challenges. Before, Web services would manage your data for you. Now, without services, you have to manage data on your own.
+One of Beaker's goals is to give users more control over their personal data -- but adding more personal authority creates new challenges. Before, Web services would manage your data for you. Now, without services, you have to manage data on your own.
 
 This spec defines a "library and user profiles" system built on Dat archives. This library is not organized like a traditional FS; it does not focus on physical or logical drives. Instead, the library defines a small hierarchy of archives, with "user profile archives" at the root, and buckets of "data archives" beneath. Each archive then provides an isolated files namespace.
 
