@@ -2,10 +2,6 @@ One of Beaker's goals is to give users more control over their personal data. Be
 
 Adding more personal authority creates new challenges. Before, Web services would manage your data for you. Now, without services, you have to manage your own data.
 
-More personal authority also creates the opportunity for more customization. The Dat network provides an open graph of files. How can we integrate applications using the graph?
-
-These issues are discussed in multiple existing specs. (See, for instance, [Web Intents](https://github.com/beakerbrowser/beaker/wiki/Intent-Scheme).)
-
 In this spec, we will examine the question of organizing the user's personal data.
 
 
@@ -21,15 +17,11 @@ Each archive type has a different role:
 
 From the user's perspective, this is presented as a builtin signin flow which Dat applications can trigger. The user would see a login button, press it, and beaker's signin flow would start. Once an application signs into a profile, it is granted access to the profile's data archives.
 
+### Motivations
+
 The goal of this design is to provide a familiar metaphor for locating and protecting user data. The "work account" is where your office paperwork will be, and you know never to run untrusted applications on it. The "games account" is what you use to talk about overwatch and league of legends. And, your "throwaway" is what you use to test out apps that you're not sure about.
 
 With user profiles, we define a security perimeter to the user. An application that signs into a profile is going to get access to that data. If that's not safe, then the user knows to use a throw away.
-
-User profiles also provide a mechanism for customizing applications. If the user wants to try a new social media app, they can sign into their main social media profile using it. Internally, the data types are negotiated to determine compatibility, similar to with file extensions (see the "type" attribute of data archives).
-
-Finally, user profiles provide a set of cryptographic primitives which can create Webs of trust. Each profile archive is addressed by a public key, and can publish signed files. Using "proofs," we can prove ownership of an archive to a service. Eventually, we can expand into key-distribution systems, and use the profile archives' keypairs to support end-to-end encryption.
-
-This spec will detail the multiple overlapping components of the Dat Web Profiles.
 
 
 ## Profile archives
