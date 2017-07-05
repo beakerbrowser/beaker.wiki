@@ -51,19 +51,21 @@ Blue Link Labs Profile > Documents > /business/2017-receipts.csv
 
 #### Access control
 
-In the Library, applications are given access to profiles - not to individual archives. This design trades specificity to gain simplicity.
-
-Access is given by "signing in" to a profile from the app. For example, to start using a Twitter-like app called "Fritter," the user would sign into their main profile from Fritter.
+In the Library, applications are given access to profiles - not to individual archives. This trades specificity to gain simplicity. After signing in, an application can read, write, and create archives within the profile.
 
 #### Signin flow
 
-In the signin flow, we give the user the option to choose from one of their profile archives. This is presented by at `beaker://signin`. Signin is triggered by the application, only after a user-click.
+Applications gain access to profiles and data archives by "signing in."
+
+In the signin flow, we give the user the option to choose from one of their profile archives. This is presented by at `beaker://signin`. Signin is triggered by the application, but only after a user-click.
+
+Here's a simple mockup of the signin screen:
 
 ![profile selection](https://i.imgur.com/lJlC7hw.jpg)
 
-Each entry represents a profile archive. In addition to the title and avatar, the profiles are given a "label." This label is stored internally and kept private. It helps the user differentiate between the profiles.
+Each profile is represented by a profile archive. In addition to the title and avatar, the profiles are given a "label." This label is stored internally, and exists to helps the user differentiate between the profiles.
 
-If the user wants to create a new profile, they can. Ideally, there would be a third option of a "throw-away profile," so that users can easily try a new piece of software.
+If the user wants to create a new profile, they can.
 
 ![profile creation](https://i.imgur.com/iJXZQiL.jpg)
 
