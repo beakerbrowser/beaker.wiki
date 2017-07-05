@@ -1,15 +1,11 @@
-One of Beaker's goals is to give users more control over their personal content. Without services to manage data, users must have toolset in the browser for data management.
+One of Beaker's goals is to give users more control over their personal content. Without services to manage data, users must have toolset in the browser for data management. Beaker must provide users with tools which clearly define where to find data, how data relates to their identities, and which apps are allowed access.
+
+Identity on the Web is not just about username and avatar; it's about all of the content linked to the profile. Users frequently make security and social decisions on the basis of "which account" they are using. Therefore, we believe identity should be at the center of data storage in Beaker.
 
 This spec defines a "Library" and "user profiles" system built on Dat archives. The Library defines a hierarchy of archives, with "user profile archives" at the root, and buckets of "data archives" within them. This spec also defines APIs and UX flows for accessing datasets from applications.
 
 
 ## Requirements
-
-Beaker must provide users with tools which clearly define where to find data, how data relates to their identities, and which apps are allowed access.
-
-Identity on the Web is not just about username and avatar; it's about all of the content linked to the profile. Users frequently make security and social decisions on the basis of "which account" they are using. Therefore, we believe identity should be at the center of data storage in Beaker.
-
-Our goal is to be convenient, intuitive, and flexible. Therefore, we set the following requirements:
 
  - Users must be able to create many identities.
  - Users must be able to share their datasets by sharing an identity.
