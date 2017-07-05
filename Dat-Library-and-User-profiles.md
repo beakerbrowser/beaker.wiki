@@ -1,7 +1,7 @@
 One of Beaker's goals is to give users more control over their personal content. Without services to manage data, the browser itself must solve data management. It must provide users with a tool which
 
-  1. clearly defines where to find data,
-  2. defines how data relates to their identities, and 
+  1. defines where to find data,
+  2. defines how data relates to identity, and 
   3. defines which apps are allowed access.
 
 Identity on the Web is not just about username and avatar; it's about all of the content linked to the profile. Users frequently make security and social decisions on the basis of "which account" they are using. Therefore, we believe identity should be at the center of data storage in Beaker.
