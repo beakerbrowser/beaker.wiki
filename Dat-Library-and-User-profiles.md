@@ -6,7 +6,7 @@ One of Beaker's goals is to give users more control over their personal content.
 
 Identity on the Web is not just about username and avatar; it's about all of the content linked to the profile. Users frequently make security and social decisions on the basis of "which account" they are using. Therefore, we believe identity should be at the center of data storage in Beaker.
 
-This spec defines a "Library" and "user profiles" system built on Dat archives. The Library defines a hierarchy of archives, with "user profile archives" at the root, and buckets of "data archives" within them. This spec also defines APIs and UX flows for accessing datasets from applications.
+This spec defines a "Library" and "user profiles" system built on Dat archives. This spec also defines APIs and UX flows for accessing datasets from applications.
 
 
 ## Requirements
