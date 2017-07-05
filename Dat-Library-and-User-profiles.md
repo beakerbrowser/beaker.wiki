@@ -1,8 +1,6 @@
-One of Beaker's goals is to give users more control over their personal content. Without services to manage data, users must have toolset in the browser for management.
+One of Beaker's goals is to give users more control over their personal content. Without services to manage data, users must have toolset in the browser for data management.
 
-This spec defines a "Library" and "user profiles" system built on Dat archives. The Library defines a hierarchy of archives, with "user profile archives" at the root, and buckets of "data archives" beneath. Each archive then provides an isolated files namespace.
-
-In addition to the Library and user profiles, this spec defines APIs and UX flows for accessing datasets from applications.
+This spec defines a "Library" and "user profiles" system built on Dat archives. The Library defines a hierarchy of archives, with "user profile archives" at the root, and buckets of "data archives" within them. This spec also defines APIs and UX flows for accessing datasets from applications.
 
 
 ## Requirements
