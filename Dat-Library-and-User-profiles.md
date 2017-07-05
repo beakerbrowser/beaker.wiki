@@ -1,4 +1,4 @@
-One of Beaker's goals is to give users more control over their personal content. Without services to manage data, users must be given a clear toolset for self-management.
+One of Beaker's goals is to give users more control over their personal content. Without services to manage data, users must have toolset in the browser for management.
 
 This spec defines a "library and user profiles" system built on Dat archives. This library is not organized like a traditional FS; it does not focus on physical or logical drives. Instead, the library defines a small hierarchy of archives, with "user profile archives" at the root, and buckets of "data archives" beneath. Each archive then provides an isolated files namespace.
 
