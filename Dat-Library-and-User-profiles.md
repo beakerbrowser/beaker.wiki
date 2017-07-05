@@ -1,6 +1,6 @@
-One of Beaker's goals is to give users more control over their personal content. Without services to manage data, the browser itself must solve data management. It must provide users with tools which
+One of Beaker's goals is to give users more control over their personal content. Without services to manage data, the browser itself must solve data management. It must provide users with a tool which
 
-  1. clearly define where to find data,
+  1. clearly defines where to find data,
   2. defines how data relates to their identities, and 
   3. defines which apps are allowed access.
 
