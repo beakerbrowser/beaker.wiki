@@ -77,14 +77,6 @@ Once the user signs into a profile for an application, the browser grants the ap
 
 Profile archives provide information about the user. They also act as the primary ID of the user, and provide the user with a keypair for signing and encrypting information.
 
-Profiles store the following data:
-
- - Username
- - Avatar image
- - Metadata about the user's other archives
-
-From this information, it should be possible to represent the user's basic profile in an interface.
-
 Applications are not allowed to write to the profile archive. Applications create separate data archives, and attach them to the profile archive.
 
 #### Profile information (`/profile.json`)
