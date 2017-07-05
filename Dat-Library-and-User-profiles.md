@@ -86,7 +86,7 @@ The `/profile.json` file contains profile information. At this time, the file on
  - `username` String. The name identifying the user. May be any valid string.
  - `avatar` String. The pathname of the avatar image. (It must be stored in the profile archive.)
 
-#### Data archive metadata (`/.datasets` folder)
+#### Data archives (`/.datasets` folder)
 
 The `/.datasets` folder contains metadata about data archives which have been attached to the profile.
 
