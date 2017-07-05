@@ -128,10 +128,6 @@ Data archives are created by applications. They are given specific types, which 
 
 A data archive can only have **one** type. The structure of a data archive is decided by the application, but it should adhere to any specifications defined by the type URL. The type is analogous to a file extension or mime type.
 
-#### Data archive types
-
-The Library model helps applications discover usable datasets. All data archives are assigned "type" metadata. This serves a similar function to file extensions and mime types. After signing into a profile, an application can access the profile's data archives by type.
-
 #### `/dat.json` Data manifest fields
 
 A data archive adds one attribute to the standard `/dat.json` schema:
@@ -141,8 +137,6 @@ A data archive adds one attribute to the standard `/dat.json` schema:
 #### Permissions
 
 Any data archives which are grouped under a profile archive will have write-permissions granted to an application which "signs in" to the profile archive.
-
-For more information, see "Signin flow" under application archives.
 
 ### Applications
 
