@@ -116,7 +116,7 @@ Example dat.json of a data archive:
   "title": "Social Feed",
   "type": "https://example.com/social-feed"
 }
-
+```
 
 ### Applications
 
