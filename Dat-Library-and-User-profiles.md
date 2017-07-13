@@ -139,7 +139,7 @@ Example dat.json of an application archive:
 ```json
 {
   "title": "My social app",
-  "description": "I consume and publish status updates!"
+  "description": "I consume and publish status updates!",
   "datasets": [{
     "type": "https://example.com/statusfeed",
     "title": "Status feed"
