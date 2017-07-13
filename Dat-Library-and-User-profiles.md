@@ -49,10 +49,6 @@ And here, an example "path" to a work document might look like this:
 Blue Link Labs Profile > Documents > /business/2017-receipts.csv
 ```
 
-#### Access control
-
-In the Library, applications are given access to profiles - not to individual archives. This trades specificity to gain simplicity. After signing in, an application can read, write, and create archives within the profile.
-
 #### Signin flow
 
 Applications gain access to profiles and data archives by "signing in."
@@ -62,8 +58,6 @@ In the signin flow, we give the user the option to choose from one of their prof
 Here's a simple mockup of the signin screen:
 
 ![profile selection](https://i.imgur.com/lJlC7hw.jpg)
-
-Each profile is represented by a profile archive. In addition to the title and avatar, the profiles are given a "label." This label is stored internally, and exists to helps the user differentiate between the profiles.
 
 If the user wants to create a new profile, they can.
 
@@ -97,7 +91,7 @@ Example profile.json:
 {
   "display_name": "Bob Roberts",
   "bio": "Just another user.",
-  "avatar": "/bob.png"
+  "avatar": "/bob.png",
   "datasets": [{
     "title": "Social Feed",
     "type": "https://example.com/social-feed",
@@ -105,12 +99,6 @@ Example profile.json:
   }]
 }
 ```
-
-#### Attaching data archives to profiles
-
-Data archives are attached to the profile during the "sign in" flow. The sign-in interface reads from the application's manifest, and tells the user which data archives will be created and attached. You can read more about this in the "Signin flow" section of Applications.
-
-The profile dat is not allowed to have more than one type of a data archive. If an application requires an `https://example.com/social-feed` data archive, Beaker will only create a new one if it doesn't exist. If the archive already exists, Beaker uses it.
 
 
 ### Data archives
@@ -125,9 +113,6 @@ A data archive adds one attribute to the standard `/dat.json` schema:
 
  - `type` String. A single URL which identifies the content of the archive.
 
-#### Permissions
-
-Any data archives which are grouped under a profile archive will have write-permissions granted to an application which "signs in" to the profile archive.
 
 ### Applications
 
@@ -162,10 +147,10 @@ The datasets can be accessed using `DatUserProfile#getDataset()`.
 
 ```js
 var session = await UserSession.fetch() // get the session
-session.isActive // bool, is the user signed in?
-session.profile // a DatUserProfile instance
 await session.requestSignin() // request an active session
 await session.signout() // end the session
+session.isActive // bool, is the user signed in?
+session.profile // a DatUserProfile instance
 ```
 
 #### DatUserProfile API
@@ -176,9 +161,12 @@ The `DatUserProfile` inherits all methods and properties from `DatArchive`.
 var profile = new DatUserProfile(url) // new instance
 var profileJson = await profile.getProfileJson() // get profile.json values
 var archive = await profile.getDataset(type) // get one of the user's datasets, by type
+// profile also inherits all DatArchive methods and props
 ```
 
-#### Example login / logout
+## Examples
+
+### Example login / logout
 
 ```js
 // globals
@@ -249,7 +237,7 @@ async function onLogin () {
 }
 ```
 
-#### Example of publishing user data
+### Example of publishing user data
 
 In the application's dat.json manifest:
 
