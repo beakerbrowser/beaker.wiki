@@ -81,37 +81,28 @@ Applications are not allowed to write to the profile archive. Applications creat
 
 #### Profile information (`/profile.json`)
 
-The `/profile.json` file contains profile information. At this time, the file only includes the following data:
+The `/profile.json` file contains profile information. The file includes the following data:
 
- - `username` String. The name identifying the user. May be any valid string.
+ - `display_name` String. The name identifying the user. May be any valid string.
+ - `bio` String. A short biography for the user.
  - `avatar` String. The pathname of the avatar image. (It must be stored in the profile archive.)
+ - `datasets` Array. The data archives published by the user. Each entry is an object with:
+   - `title` String. The title of the archive.
+   - `type` String. A single URL which identifies the content of the archive.
+   - `url` String. The URL of the archive.
 
-#### Data archives (`/.datasets` folder)
-
-The `/.datasets` folder contains metadata about data archives which have been attached to the profile.
-
-The files are JSON with slugified titles for their name. This example listing encodes a profile archive with 4 data archives, titled "Social Feed," "Photos," "Contacts," and "Blog posts."
-
-```
-/.datasets/social-feed.json
-/.datasets/photos.json
-/.datasets/contacts.json
-/.datasets/blog-posts.json
-```
-
-The JSON files include the following metadata:
-
- - `title` String. The title of the archive.
- - `type` String. A single URL which identifies the content of the archive.
- - `url` String. The URL of the archive.
-
-For example:
+Example profile.json:
 
 ```json
 {
-  "title": "Social Feed",
-  "type": "https://example.com/social-feed",
-  "url": "dat://.../"
+  "display_name": "Bob Roberts",
+  "bio": "Just another user.",
+  "avatar": "/bob.png"
+  "datasets": [{
+    "title": "Social Feed",
+    "type": "https://example.com/social-feed",
+    "url": "dat://.../"
+  }]
 }
 ```
 
@@ -144,24 +135,13 @@ Applications can use the `UserSession` API to create sessions with the user's pr
 
 Applications must be served over `dat://` to access these APIs.
 
-#### UserSession API
-
-```js
-var session = await UserSession.fetch() // get the session
-session.isActive // bool, is the user signed in?
-await session.requestSignin() // request an active session
-await session.signout() // end the session
-session.getProfile() // get the profile information: {url, username, avatar}
-session.getDataset(name) // get one of the requested data archives
-```
-
 #### `/dat.json` Application manifest fields
 
 Applications that want to access the datasets on user profiles need to specify which datasets it will access in their `/dat.json` manifest. The user will be presented with the list of datasets during signin. Upon signin, if a dataset of the given type does not exist yet, it will be created with the title given in the app manifest.
 
 The application adds the following attributes:
 
- - `datasets`. Object. Each key is the id of a dataset. The values are objects with the following values:
+ - `datasets`. Array. The values are objects with the following values:
    - `type`. String. A URL identifying the type of the dataset.
    - `title`. String. A suggested title for the dataset on creation.
 
@@ -169,22 +149,41 @@ Example:
 
 ```json
 {
-  "datasets": {
-    "statusFeed": {
-      "type": "https://example.com/statusfeed",
-      "title": "Status feed"
-    }
-  }
+  "datasets": [{
+    "type": "https://example.com/statusfeed",
+    "title": "Status feed"
+  }]
 }
 ```
 
-The datasets can be accessed using `UserSession#getDataset()`.
+The datasets can be accessed using `DatUserProfile#getDataset()`.
+
+#### UserSession API
+
+```js
+var session = await UserSession.fetch() // get the session
+session.isActive // bool, is the user signed in?
+session.profile // a DatUserProfile instance
+await session.requestSignin() // request an active session
+await session.signout() // end the session
+```
+
+#### DatUserProfile API
+
+The `DatUserProfile` inherits all methods and properties from `DatArchive`.
+
+```js
+var profile = new DatUserProfile(url) // new instance
+var profileJson = await profile.getProfileJson() // get profile.json values
+var archive = await profile.getDataset(type) // get one of the user's datasets, by type
+```
 
 #### Example login / logout
 
 ```js
 // globals
 var sess // the user session
+var profileJson // the user's profile data
 var loginErr // error during login
 setup()
 
@@ -228,10 +227,9 @@ function renderProfile () {
   }
 
   // render profile info
-  var profile = sess.getProfile()
   return yo`<div class="profile">
-    <img src=${sess.avatarURL}>
-    <span>${sess.username}</span>
+    <img src=${profileJson.avatar}>
+    <span>${profileJson.display_name}</span>
   </div>`
 }
 
@@ -243,6 +241,7 @@ async function onLogin () {
   try {
     loginErr = null
     await sess.requestSignin()
+    profileJson = await sess.profile.getProfileJson()
   } catch (e) {
     loginErr = e
   }
@@ -257,12 +256,10 @@ In the application's dat.json manifest:
 ```json
 {
   ...
-  "datasets": {
-    "statusFeed": {
-      "type": "https://example.com/statusfeed",
-      "title": "Status feed"
-    }
-  },
+  "datasets": [{
+    "type": "https://example.com/statusfeed",
+    "title": "Status feed"
+  }],
   ...
 }
 ```
@@ -271,8 +268,8 @@ In the application's code:
 
 ```js
 try {
-  var statusFeed = await sess.getDataset('statusFeed')
-  await statusFeed.writeFile('/statuses/${Date.now()}.txt', 'Just signed in!')
+  var statusFeed = await sess.getDataset('https://example.com/statusfeed')
+  await statusFeed.writeFile('/${Date.now()}.txt', 'Just signed in!')
 } catch (err) {
   // ...
 }
