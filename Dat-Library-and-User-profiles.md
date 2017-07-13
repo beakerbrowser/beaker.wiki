@@ -109,6 +109,14 @@ A data archive adds one attribute to the standard `/dat.json` schema:
 
  - `type` String. A single URL which identifies the content of the archive.
 
+Example dat.json of a data archive:
+
+```json
+{
+  "title": "Social Feed",
+  "type": "https://example.com/social-feed"
+}
+
 
 ### Applications
 
