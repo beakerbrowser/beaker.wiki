@@ -134,10 +134,12 @@ The application adds the following attributes:
    - `type`. String. A URL identifying the type of the dataset.
    - `title`. String. A suggested title for the dataset on creation.
 
-Example:
+Example dat.json of an application archive:
 
 ```json
 {
+  "title": "My social app",
+  "description": "I consume and publish status updates!"
   "datasets": [{
     "type": "https://example.com/statusfeed",
     "title": "Status feed"
