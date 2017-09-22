@@ -1,5 +1,3 @@
-> **Dead Spec.** We decided the disagreement around the function of URLs would cause more harm than good. Instead, web believe an "intent://" URL in combination with installable applications will serve the same purpose with better results.
-
 The `app://` scheme is a user-configurable namespace for sites & applications. It allows users to "install" `dat://` sites into specific shortnames.
 
 Anybody is free to publish a site to a specific shortname. Users are then free to choose which app is the default. As a result, the site loaded for a `app://` URL will differ from user to user. 
