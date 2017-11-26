@@ -1,4 +1,4 @@
-This doc includes a few items that we can't hit yet, but shouldn't let out of site.
+This doc includes a few items that we can't hit yet, but shouldn't let out of sight.
 
 ### Discovery-swarm port usage
 
