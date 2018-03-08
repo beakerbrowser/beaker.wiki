@@ -1,6 +1,6 @@
 ## Dat protocol guarantees
 
-Dat is a peer-to-peer hypermedia protocol. It provides public-key-addressed file archives which can be synced securely and browsed on-demand. It's described in detail at [https://datprotocol.com]().
+Dat is a peer-to-peer hypermedia protocol. It provides public-key-addressed file archives which can be synced securely and browsed on-demand. It's described in detail at [datprotocol.com](https://datprotocol.com).
 
 Dat asserts three security guarantees:
 
