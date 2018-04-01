@@ -39,14 +39,13 @@ Example:
   "PSA": 1,
   "name": "My Example Service",
   "description": "Demonstrates the PSA service document",
-  "url": "https://example.com/",
-  "apis": [{
-    "type": "http://api-spec.com/address-book",
-    "description": "Example.com's User Listing API",
+  "links": [{
+    "rel": "http://api-spec.com/address-book",
+    "title": "Example.com's User Listing API",
     "url": "https://example.com/v1/users"
   }, {
-    "type": "http://api-spec.com/clock",
-    "description": "Get-current-time API",
+    "rel": "http://api-spec.com/clock",
+    "title": "Get-current-time API",
     "url": "https://example.com/v1/get-time"
   }]
 }
@@ -59,3 +58,9 @@ TODO
 ## PSA Document Hosting
 
 Servers should host the PSA document at `/.well-known/psa`.
+
+## Reasoning
+
+One alternative is to read `Link` headers after a GET/HEAD request to the service root path. However, this adds overhead to every root request, and in some cases can be harder to configure than a single document at a `.well-known` directory.
+
+Another alternative is to GET the root path with an `Accept` header specifying a json content. The returned document could then be the PSA document. However, again, content-type negotiation can be difficult to configure in some cases, and the service may already have a JSON response at the root which would make adopting this standard difficult.
