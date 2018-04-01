@@ -37,29 +37,36 @@ Example:
 ```json
 {
   "PSA": 1,
-  "name": "My Example Service",
+  "title": "My Example Service",
   "description": "Demonstrates the PSA service document",
   "links": [{
     "rel": "http://api-spec.com/address-book",
     "title": "Example.com's User Listing API",
-    "url": "https://example.com/v1/users"
+    "href": "https://example.com/v1/users"
   }, {
     "rel": "http://api-spec.com/clock",
     "title": "Get-current-time API",
-    "url": "https://example.com/v1/get-time"
+    "href": "https://example.com/v1/get-time"
   }]
 }
 ```
 
 The fields in depth:
 
-TODO
+ - `PSA`: required Number. Declares the use of the PSA spec and provides the version used. Should be set to `1`.
+ - `title`: optional String. The title of the service. (Optional but recommended.)
+ - `description`: optional String. The description of the service. (Optional but recommended.)
+ - `links`: required Array. A list of links to resources provided by the service.
+ - `links.*`: Object.
+ - `links.*.rel`: required String. A space-separated list of URLs which describe the resource provided.
+ - `links.*.title`: optional String. The title of the resource. (Optional but recommended.)
+ - `links.*.href`: required String. The URL of the resource. Must be on the same domain as the PSA document, or on a subdomain of the PSA document.
 
 ## PSA Document Hosting
 
 Servers should host the PSA document at `/.well-known/psa`.
 
-## Reasoning
+## Alternatives
 
 One alternative is to read `Link` headers after a GET/HEAD request to the service root path. However, this adds overhead to every root request, and in some cases can be harder to configure than a single document at a `.well-known` directory.
 
