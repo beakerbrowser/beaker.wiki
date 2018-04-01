@@ -14,11 +14,11 @@ PSA is a protocol for discovering Web service APIs. It empowers users to configu
  - The interface fetches the PSA document and finds all usable services.
  - The interface presents the discovered information the User for confirmation.
 
-**Potential API for app consumption:**
+**Potential apps flow:**
 
- - An Application queries the internal database for available services.
- - (Optionally) The User-Agent asks the User to choose from the available services.
- - The User-Agent returns an endpoint for the Application to consume.
+ - An Application queries the User-Agent for available services. It provides requirements in its query which describe the needed resources.
+ - The User-Agent prompts the User to choose from known services, or to enter the domain of a service which provides the needed resources.
+ - The User-Agent returns a URL for the Application to consume.
 
 ## Motivation
 
