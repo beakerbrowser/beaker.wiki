@@ -10,7 +10,7 @@ PSA is a protocol for discovering Web service APIs. It empowers users to configu
 
  - The User arrives at a config interface.
  - The config interface asks the user for a service.
- - The user entires the service's domain.
+ - The user enters the service's domain.
  - The interface fetches the PSA document and finds all usable services.
  - The interface presents the discovered information the User for confirmation.
 
