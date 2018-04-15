@@ -28,15 +28,22 @@ Create a DNS `TXT` record with the following value:
 dat://{raw-url}/
 ```
 
+This record must match the following regexp:
+
+```
+^dat:\/\/[0-9a-f]{64}\/?$
+```
+
 ### Dat-name Resolution
 
 Resolution of a site at `dat://hostname` will occur with the following process:
 
  - Browser checks its dat names cache. If a non-expired entry is found, return with the entry.
  - Browser issues a DNS TXT lookup for `hostname`.
- - If the DNS service does not return any valid records, store a null entry in the cache with a TTL of `3600` seconds and return a failed lookup.
- - If the record includes a non-zero TTL, store the entry in the dat-name cache.
- - Return the entry.
+ - Iterate all TXT records. If a record matches the regex above:
+   - If the record includes a non-zero TTL, store the entry in the dat-name cache.
+   - Return the entry.
+ - If no matching records are found, store a null entry in the cache with a TTL of `3600` seconds and return a failed lookup.
 
 ### Optional DNS-over-HTTPS
 
