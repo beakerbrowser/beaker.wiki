@@ -43,7 +43,7 @@ Resolution of a site at `dat://hostname` will occur with the following process:
  - Iterate all TXT records. If a record matches the regex above:
    - If the record includes a non-zero TTL, store the entry in the dat-name cache.
    - Return the entry.
- - If no matching records is found, attempt the [.well-known lookup](https://github.com/beakerbrowser/beaker/wiki/Authenticated-Dat-URLs-and-HTTPS-to-Dat-Discovery).
+ - If no matching record is found, attempt the [.well-known lookup](https://github.com/beakerbrowser/beaker/wiki/Authenticated-Dat-URLs-and-HTTPS-to-Dat-Discovery).
 
 ### Optional DNS-over-HTTPS
 
