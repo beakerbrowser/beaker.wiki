@@ -1,63 +1,76 @@
-Beaker needs a mechanism by which users can securely deploy a site at a domain, eg dat://beakerbrowser.com. Ideally, this mechanism will allow discovery and automatic redirection; for instance, if the user browses to https://beakerbrowser.com, they should be prompted to redirect to dat://beakerbrowser.com.
+> Reproduced from the [official DEP spec](https://www.datprotocol.com/deps/0005-dns/)
 
-## Requirements
+## Motivation
+[motivation]: #motivation
 
-1. **MUST** provide a single canonical Dat URL for the domain. It should not be possible for multiple Dats to be specified within a domain. This means the Dat must be specified by a single fixed file, or by DNS.
-2. **MUST** not be controllable by non-owners of the domain. It should not be possible for user-input or injections to set the Dat URL.
-3. **MUST** cryptographically authenticate the validity of the entry.
-4. **SHOULD** be accessible to as many users as possible (eg response headers are frequently unsettable).
+The cryptographic keys which address Dats are secure and global, but not human-readable. This creates a usability problem. Beaker leverages DNS to provide human-readable shortnames which map to Dat's cryptographic addresses. 
 
-## History
+Users have multiple options for creating a domain-name mapping.
 
-Previously we have used the [Authenticated Dat URLs and HTTPS to Dat Discovery](https://github.com/beakerbrowser/beaker/wiki/Authenticated-Dat-URLs-and-HTTPS-to-Dat-Discovery) spec (aka the ".well-known" solution). The .well-known solution was chosen because Dat does not currently have the support of SSL certificates to verify ownership. Without verification, the DNS lookup could be intercepted by an adversary on the network and modified.
+## DNS TXT record
+[usage-dns-txt-record]: #usage-dns-txt-record
 
-The .well-known solution suffers from some downsides:
-
- 1. An HTTPS host must be run for each Dat to provide the domain name. This adds a lot of overhead to users (and ruins some of the fun of p2p).
- 2. If the HTTPS host is run on behalf of the user, there is the potential for the host operator to modify the mapping.
- 3. It isn't the direction we intend to go with Dat domain names in the long term, and so it won't transition smoothly in the future.
- 4. Operators of pinning services would need users to point their domain's A records to the pinning service's IP. Because the users' domain records are not under the pinning service's control, it becomes very difficult to change the IP in the future.
-
-These problems have motivated us to look for an alternative.
-
-## Proposal
-
-Create a DNS `TXT` record with the following value:
+The first option is to set a DNS TXT record at the domain which maps to a "key"-addressed Dat URL. The client will lookup this TXT record first and load the resulting Dat. That record should fit the following schema:
 
 ```
-dat://{raw-url}/
+datkey={key}
 ```
 
-This record must match the following regexp:
+## .well-known/dat
+[usage-wellknown-dat]: #usage-wellknown-dat
+
+The second option is to run an HTTPS server at the domain name which includes a `/.well-known/dat` resource. That resource should provide a text file with the following schema:
 
 ```
-^dat:\/\/[0-9a-f]{64}\/?$
+dat://{key}
+TTL={time in seconds}
 ```
 
-### Dat-name Resolution
+`TTL` is optional and will default to `3600` (one hour). If set to `0`, the entry is not cached.
 
-Resolution of a site at `dat://hostname` will occur with the following process:
 
- - Browser checks its dat names cache. If a non-expired entry is found, return with the entry.
- - Browser issues a DNS TXT lookup for `hostname`.
- - Iterate all TXT records. If a record matches the regex above:
-   - If the record includes a non-zero TTL, store the entry in the dat-name cache.
-   - Return the entry.
- - If no matching record is found, attempt the [.well-known lookup](https://github.com/beakerbrowser/beaker/wiki/Authenticated-Dat-URLs-and-HTTPS-to-Dat-Discovery).
+# Resolution process
+[resolution-process]: #resolution-process
 
-### Optional DNS-over-HTTPS
+Resolution of a Dat at `dat://{name}` follows this process:
 
-Until PKI can authenticate the DNS lookups (ie via SSL certificates or equivalent) there is a risk that the DNS lookup will be intercepted by an adversary. To protect against this, the client can use DNS-over-HTTPS to lookup the DNS TXT records.
+ - Client checks its names cache. If a non-expired entry is found, return with the entry.
+ - Client issues a DNS TXT request for `name`. This request should be issued via a secure transport (see ["DNS-over-HTTPS"](#dns-over-https)).
+ - Client iterates all TXT records given (skip if none). If a record's value matches the TXT record schema (see below):
+   - If the record includes a non-zero TTL, store the record value in the names cache.
+   - Return the record value.
+ - Client issues an HTTPS GET request to `https://{name}/.well-known/dat`.
+   - If the server responds with a `404 Not Found` status, client stores a `null` entry in the names cache with a TTL of 3600 and returns a failed lookup.
+   - If the server responds with anything other than a `200 OK` status, return a failed lookup.
+   - If the server responds with a malformed file (see below), return a failed lookup.
+   - If the server responds with a well-formed file, store the record value in the names cache (default TTL to `3600` if not provided) and return the record value.
 
-Possible providers:
+The DNS TXT record must match this schema:
 
- - [Google](https://developers.google.com/speed/public-dns/docs/dns-over-https)
- - [Cloudflare](https://developers.cloudflare.com/1.1.1.1/dns-over-https/json-format/)
+```
+'datkey=' [0-9a-f]{64}
+```
 
-The downside of this approach is that it exposes all lookups to the provider, and relies on the provider to be honest. The positive is that the users simply use DNS records, and do not need to worry about MITM attacks.
+The `/.well-known/dat` file must match this schema:
 
-Because the risk of an adversary is high, the Beaker team recommends using DNS-over-HTTPS.
+```
+'dat://' [0-9a-f]{64} '/'?
+( 'TTL=' [0-9]* )?
+```
 
-### Discovery
+Note that DNS-record responses may not follow a pre-defined order. Therefore the results of a lookup may be undefined if multiple TXT records exist.
 
-Visits to sites served over HTTPS should trigger Dat-name Resolution. If an entry is found, the browser UI will present the user with an option to redirect to the Dat site. Discovery traffic will be throttled by the Dat-name caching.
+
+# Security and Privacy
+[security-and-privacy]: #security-and-privacy
+
+Two issues to consider:
+
+ - **Security**: Can we trust the lookup results for a name?
+ - **Privacy**: Who sees the DNS lookups?
+
+Traditional DNS provides neither security or privacy. All looks occur over plaintext UDP. To provide security, a separate system must authenticate the record. (In the case of HTTPS records, the SSL Certificate provides authentication.)
+
+Dat does not currently have a DNS authentication record (no equivalent to the SSL certificate). Therefore a lookup using UDP can not be secured.
+
+We either use the .well-known lookup described above (which is encrypted via HTTPS) or, in the case of the TXT lookup, we use [DNS-over-HTTPS](#dns-over-https). 
