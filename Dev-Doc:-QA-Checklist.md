@@ -1,0 +1,51 @@
+This is the checklist of UI/UX processes that should be checked prior to any release. These checks are in addition to automated tests. (If any of these are automated, they can be removed from the list.)
+
+ - Site creation
+   - [ ] Create new site from browser dropdown (try every option)
+   - [ ] Create new site from start-page dock (try every option)
+   - [ ] Create new site from library header (try every option)
+ - Fork site
+   - [ ] Fork a site from the url bar dropdown
+   - [ ] Fork a site from the library-view header
+ - Dat URL bar
+   - [ ] Seed controls work
+   - [ ] Local path controls work
+   - [ ] Page controls work
+ - Library-view (the "view source" page for dats)
+   - [ ] Seed controls work
+   - ❌ preview and ❌ local folder
+     - [ ] Publish an add, edit, delete of files and folders
+     - [ ] Import file and folder
+     - [ ] Change title
+     - [ ] Change description
+     - [ ] Change favicon
+   - ✅ preview and ❌ local folder
+     - [ ] Publish an add, edit, delete of files and folders
+     - [ ] Revert an add, edit, delete
+     - [ ] Import file and folder
+     - [ ] Change title
+     - [ ] Change description
+     - [ ] Change favicon
+   - ❌ preview and ✅ local folder
+     - [ ] Publish an add, edit, delete of files and folders
+     - [ ] Import file and folder
+     - [ ] Change title
+     - [ ] Change description
+     - [ ] Change favicon
+     - [ ] Delete the local folder and make sure Beaker provides a pathway to solve it
+   - ✅ preview and ✅ local folder
+     - [ ] Publish an add, edit, delete of files and folders
+     - [ ] Revert an add, edit, delete
+     - [ ] Import file and folder
+     - [ ] Change title
+     - [ ] Change description
+     - [ ] Change favicon
+     - [ ] Turn off local folder with changes staged behaves as expected
+     - [ ] Delete the local folder and make sure Beaker provides a pathway to solve it
+ - Bookmarks
+   - [ ] Can bookmark/unbookmark pages in the url bar
+   - [ ] Can add, edit, delete pinned bookmarks in the start page
+   - [ ] Can add, edit, delete bookmarks in the bookmarks page
+ - [ ] Library page works
+ - [ ] History page works
+ - [ ] Settings page works
