@@ -8,32 +8,31 @@ This is the checklist of UI/UX processes that should be checked prior to any rel
    - [ ] Fork a site from the url bar dropdown
    - [ ] Fork a site from the library-view header
  - Dat URL bar
-   - [ ] Seed controls work
-   - [ ] Local path controls work
-   - [ ] Page controls work
+   - [ ] Seed controls
+   - [ ] Local path controls
+   - [ ] Page controls
  - Library-view (the "view source" page for dats)
-   - [ ] Seed controls work
-   - ❌ preview and ❌ local folder
+   - With ❌ preview and ❌ local folder
      - [ ] Publish an add, edit, delete of files and folders
      - [ ] Import file and folder
      - [ ] Change title
      - [ ] Change description
      - [ ] Change favicon
-   - ✅ preview and ❌ local folder
+   - With ✅ preview and ❌ local folder
      - [ ] Publish an add, edit, delete of files and folders
      - [ ] Revert an add, edit, delete
      - [ ] Import file and folder
      - [ ] Change title
      - [ ] Change description
      - [ ] Change favicon
-   - ❌ preview and ✅ local folder
+   - With ❌ preview and ✅ local folder
      - [ ] Publish an add, edit, delete of files and folders
      - [ ] Import file and folder
      - [ ] Change title
      - [ ] Change description
      - [ ] Change favicon
      - [ ] Delete the local folder and make sure Beaker provides a pathway to solve it
-   - ✅ preview and ✅ local folder
+   - With ✅ preview and ✅ local folder
      - [ ] Publish an add, edit, delete of files and folders
      - [ ] Revert an add, edit, delete
      - [ ] Import file and folder
@@ -42,6 +41,8 @@ This is the checklist of UI/UX processes that should be checked prior to any rel
      - [ ] Change favicon
      - [ ] Turn off local folder with changes staged behaves as expected
      - [ ] Delete the local folder and make sure Beaker provides a pathway to solve it
+   - Other:
+     - [ ] Seed controls
  - Bookmarks
    - [ ] Can bookmark/unbookmark pages in the url bar
    - [ ] Can add, edit, delete pinned bookmarks in the start page
