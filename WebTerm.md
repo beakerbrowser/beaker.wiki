@@ -1,1 +1,0 @@
-WebTerm has been moved into userland. See https://github.com/pfrazee/webterm
